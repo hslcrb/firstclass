@@ -35,5 +35,61 @@
         "https://renewsejongpac.rhee.life/",
         "https://live.renewsejongpac.rhee.life/"
     ],
-    "browserVerification": "Pending final deployed-browser verification; local Chromium executables unavailable."
+    "browserVerification": {
+        "environment": "Connected Chrome",
+        "url": "https://first.rhee.life/",
+        "verifiedCodeCommit": "91595060ea6cc968aaefc7753b48f73835dc3645",
+        "deploymentId": "dpl_5aTj22fYNZK8meGgj981HWkazrXj",
+        "deploymentState": "READY",
+        "visibleCards": 4,
+        "queriesWithZeroCards": [
+            "Frontend Lab",
+            "버거킹",
+            "파리바게뜨",
+            "생각을 쌓은 수업 노트"
+        ],
+        "legacyReplicaUrlNormalizesToRoot": true,
+        "savedLearningCategoryMigratesToAll": true,
+        "keyboardDetailFilterCards": 1,
+        "historyBackCards": 4,
+        "historyForwardCards": 1,
+        "mobileDetailFilterCards": 1,
+        "responsiveWidths": [
+            {
+                "viewport": 1440,
+                "clientWidth": 1425,
+                "scrollWidth": 1425
+            },
+            {
+                "viewport": 768,
+                "clientWidth": 753,
+                "scrollWidth": 753
+            },
+            {
+                "viewport": 390,
+                "clientWidth": 375,
+                "scrollWidth": 375
+            }
+        ],
+        "featuredImagesLoaded": 3,
+        "projectLinksUseSameTab": true,
+        "screenshots": [
+            "desktop-1440.jpg",
+            "tablet-768.jpg",
+            "mobile-390-before-layout-fix.jpg"
+        ],
+        "observedConsoleNote": "Collected recent errors came from a chrome-extension content script; no firstclass application error was observed in that sample."
+    },
+    "mobileFollowup": {
+        "reason": "A single remaining compact card occupied half of the mobile grid.",
+        "before": {
+            "viewport": 390,
+            "gridWidth": 348,
+            "compactCardWidth": 169.5
+        },
+        "change": "When a filtered result has exactly one compact card, let it span the mobile grid below 650px.",
+        "typecheck": true,
+        "staticBuild": true,
+        "browserVerification": "Pending preview verification."
+    }
 }

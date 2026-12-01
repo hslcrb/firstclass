@@ -476,6 +476,10 @@ class Portal {
         element('reset-filters').hidden = category === 'all' && !query;
         element('empty-state').hidden = projects.length !== 0;
         this.cleanupMotion?.();
+        this.grid.classList.toggle(
+            'has-single-compact',
+            projects.filter((project) => !project.featured).length === 1
+        );
         this.grid.replaceChildren(...projects.map((project) => this.renderProject(project)));
         this.grid.setAttribute('aria-busy', 'false');
         this.grid.setAttribute('aria-label', `${categoryLabels[category]} ${projects.length}개`);
