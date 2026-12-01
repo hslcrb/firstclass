@@ -45,6 +45,12 @@ Frontend Lab 캡처 카드 신설과 PDF 업로드는 이번 요청의 실행 �
 - 원본 카탈로그로 생성한 고유 모작 경로 525개가 모두 `dist/`에 존재하는지 확인했다.
 - 외부 Frontend Lab 저장소와 배포는 수정하지 않았다.
 
+### 마이크로 변경 기록
+
+- [PR #6](https://github.com/hslcrb/firstclass/pull/6): Frontend Lab 카드 제외와 공개 목록 선별 빌드.
+- [`a67047b`](https://github.com/hslcrb/firstclass/commit/a67047b2af39f91f47b964c0eecc045f81225782): 코드·공개 JSON·초기 개발기 반영.
+- 본 후속 문서 커밋에서 PR과 코드 커밋의 연결을 남겼다. 원격 변경은 GitHub REST API를 사용했다.
+
 ## 후속 단계
 
 UI 모작 두 카드와 수업 노트 카드를 각각 작은 PR로 이어서 정리한다.
