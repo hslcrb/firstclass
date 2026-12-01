@@ -90,6 +90,41 @@
         "change": "When a filtered result has exactly one compact card, let it span the mobile grid below 650px.",
         "typecheck": true,
         "staticBuild": true,
-        "browserVerification": "Pending preview verification."
+        "browserVerification": {
+            "environment": "Connected Chrome / Vercel preview",
+            "url": "https://firstclass-ok9hwlupl-hslcrbs-projects.vercel.app/",
+            "commit": "efaf8bb42ad83deca1a9cfdfb604ff1849a475ec",
+            "deploymentId": "dpl_A3Rv8Jv1pVUMMG8Ymo4zbFYzeYDj",
+            "viewport": 390,
+            "clientWidth": 375,
+            "scrollWidth": 375,
+            "gridWidth": 333,
+            "compactCardWidth": 333,
+            "searchStates": [
+                {
+                    "query": "세종",
+                    "cards": 2,
+                    "singleCompact": false
+                },
+                {
+                    "query": "First Class",
+                    "cards": 1,
+                    "singleCompact": true,
+                    "compactCardWidth": 333
+                },
+                {
+                    "query": "Frontend Lab",
+                    "cards": 0,
+                    "singleCompact": false
+                }
+            ],
+            "screenshot": "mobile-390-after-layout-fix-preview.jpg",
+            "viewportReset": true
+        }
+    },
+    "artifactSha256": {
+        "assets/portal/app.js": "cde04e04c63c55eff284a5ca5424b46e4285b76f3c20e204d3d152512b9d40ba",
+        "assets/portal/app.css": "e3826e897498546b28c80aca2819b18637521276340ab361941c2a5c01436fec",
+        "shared/catalog.public.json": "e0f2dc125350fcab9e7e873ff5f6481b35a9be46894b305893c884d567516861"
     }
 }

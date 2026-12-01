@@ -184,4 +184,41 @@ PR #7의 운영 배포에서 공개 카드 5개와 모작 카드 제외 상태�
 특정 프로젝트 ID나 ‘항상 네 번째’라는 위치에 의존하지 않으며 검색 결과에서도 같은 기준을 사용한다.
 여러 compact 카드가 있는 경우의 2열 배치와 데스크톱·태블릿 배치는 유지한다.
 
-이 작은 보정 후 타입 검사와 정적 빌드가 통과했다. 실제 미리보기에서의 폭·검색 상태·최종 모바일 캡처는 아래에 추가한다.
+이 작은 보정 후 타입 검사와 정적 빌드가 통과했다.
+
+### 폭 보정의 실제 미리보기 확인
+
+[PR #9](https://github.com/hslcrb/firstclass/pull/9)의 코드 커밋 [`efaf8bb`](https://github.com/hslcrb/firstclass/commit/efaf8bb42ad83deca1a9cfdfb604ff1849a475ec)으로 생성된 Vercel 미리보기 `dpl_A3Rv8Jv1pVUMMG8Ymo4zbFYzeYDj`가 READY인 것을 확인했다.
+[해당 미리보기](https://firstclass-ok9hwlupl-hslcrbs-projects.vercel.app/)를 Chrome에서 열어 390px로 검증했다.
+이 실행에서 카드 영역과 compact 카드 폭은 **둘 다 333px**으로 같았으며, 문서 clientWidth/scrollWidth도 **375/375px**로 같았다.
+
+실제 검색 입력으로 상태 변경도 확인했다.
+
+| 검색 | 결과 카드 | 단일 compact 상태 | 확인 |
+| --- | --- | --- | --- |
+| 전체 | 4개 | 켜짐 | 마지막 카드가 전체 폭 사용 |
+| 세종 | 2개 | 꺼짐 | 대표 작업 두 개만 표시 |
+| First Class | 1개 | 켜짐 | 검색 결과 한 장도 전체 폭 사용 |
+| Frontend Lab | 0개 | 꺼짐 | 빈 상태 표시 |
+
+전체 프로젝트 보기로 복원한 뒤 [폭 보정 후 모바일 캡처](../../.lemonade/teacher-feedback/mobile-390-after-layout-fix-preview.jpg)를 남겼다.
+이 캡처는 Vercel 미리보기이며 개발 도구와 검색 후 포커스 표시가 함께 보인다. 앞의 운영 캡처와 구분한다.
+임시 뷰포트 설정을 해제하고 검증용 미리보기 탭을 닫았다.
+
+## 변경 추적과 인계
+
+| 단계 | PR | 코드·문서 커밋 |
+| --- | --- | --- |
+| Frontend Lab 카드 제외 | [#6](https://github.com/hslcrb/firstclass/pull/6) | [`a67047b`](https://github.com/hslcrb/firstclass/commit/a67047b2af39f91f47b964c0eecc045f81225782), [`d53c16e`](https://github.com/hslcrb/firstclass/commit/d53c16ead2f10b6efc2ce8aa0d956218ca7fb57c) |
+| UI 모작 카드와 노출 동선 정리 | [#7](https://github.com/hslcrb/firstclass/pull/7) | [`a0e97e5`](https://github.com/hslcrb/firstclass/commit/a0e97e58f9118c7dfa7c1bd729325f231d04d37f), [`13de44e`](https://github.com/hslcrb/firstclass/commit/13de44eddc1d9962fadaf3266570a5ac535e4bcc) |
+| 외부 수업 노트 카드 제외 | [#8](https://github.com/hslcrb/firstclass/pull/8) | [`d6c5fbb`](https://github.com/hslcrb/firstclass/commit/d6c5fbb2dd8001155325f8b5753625dda0f89c83) |
+| 모바일 잔여 배치·운영 검증 기록 | [#9](https://github.com/hslcrb/firstclass/pull/9) | [`efaf8bb`](https://github.com/hslcrb/firstclass/commit/efaf8bb42ad83deca1a9cfdfb604ff1849a475ec), [후속 문서 커밋 목록](https://github.com/hslcrb/firstclass/pull/9/commits) |
+
+원격 커밋·브랜치·PR·병합은 GitHub REST API로 진행했다. GitHub Actions는 추가하거나 실행하지 않았다.
+각 PR은 해당 단계의 차이만 담고, 원래 운영 배포 연결을 유지한다. 마지막 PR의 병합·운영 배포 식별자는 PR 설명과 Vercel 상태에서 추적한다.
+
+카드를 복원해야 한다면 해당 프로젝트의 `showInPortal: false`를 해제하고 `npm run build`로 공개 JSON을 다시 생성한다.
+모작·학습 분류를 다시 공개하려면 그 공개 분류의 메인 버튼·문구도 함께 검토한다.
+정적 모작 파일과 외부 저장소는 계속 존재하므로 코드나 자료를 다시 만들 필요가 없다.
+
+이 기록은 실제 수행한 단계에 한정한다. Frontend Lab 캡처형 사례 카드 제작, 강사 PDF 재정리와 외부 수업 노트 저장소 변경은 수행하지 않았다.
