@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
     AssistantApiError,
     AssistantClient,
+    assistantFailureMessage,
     assistantFailureState,
     buildRequestHistory,
     canRetryAssistantFailure,
@@ -414,6 +415,126 @@ test('missing evidence preserves the server explanation and asks for a narrower 
             assert.equal(error.message, message);
             assert.equal(assistantFailureState(error), 'ready');
             assert.equal(canRetryAssistantFailure(error), false);
+            return true;
+        }
+    );
+});
+
+test('provider setup failures preserve distinct safe explanations without suggesting a timed retry', async (context) => {
+    const failures = [
+        {
+            code: 'AI_AUTH_FAILED', status: 503, providerStatus: 401,
+            message: 'AI 연결 인증을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.'
+        },
+        {
+            code: 'AI_PERMISSION_DENIED', status: 503, providerStatus: 403,
+            message: 'AI 연결의 사용 권한을 확인해야 해요. 프로젝트 목록과 공개 자료는 볼 수 있어요.'
+        },
+        {
+            code: 'AI_PROVIDER_QUOTA', status: 503, providerStatus: 429,
+            message: 'AI 서비스의 사용 예산을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.'
+        },
+        {
+            code: 'AI_MODEL_UNAVAILABLE', status: 503, providerStatus: 404,
+            message: 'AI 모델 연결을 확인해야 해요. 프로젝트 목록과 공개 자료는 볼 수 있어요.'
+        },
+        {
+            code: 'AI_PROVIDER_REQUEST_REJECTED', status: 502, providerStatus: 400,
+            message: 'AI 응답 설정을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.'
+        }
+    ];
+    let current = failures[0];
+    let submitted = 0;
+    context.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+        const url = String(input);
+        if (url === '/assets/portal/config.json') {
+            return new Response(JSON.stringify({ assistantEndpoint: 'https://guide.example.com' }));
+        }
+        if (url.endsWith('/api/status')) {
+            return new Response(JSON.stringify({ configured: true }));
+        }
+        submitted += 1;
+        return new Response(JSON.stringify({
+            error: {
+                code: current.code,
+                message: current.message,
+                requestId: 'safe-request-identifier',
+                stage: 'scope',
+                providerStatus: current.providerStatus
+            },
+            quota: {
+                limits: { minute: 3, hour: 20, day: 50 },
+                remaining: { minute: 2, hour: 19, day: 49 }
+            },
+            retryAfter: 60
+        }), { status: current.status });
+    });
+    const client = new AssistantClient(catalog);
+    assert.equal(await client.checkStatus(), true);
+    for (const failure of failures) {
+        current = failure;
+        await assert.rejects(
+            client.ask('프로젝트를 설명해 주세요.', [], undefined, new AbortController().signal),
+            (error: unknown) => {
+                assert.ok(error instanceof AssistantApiError);
+                assert.equal(error.code, failure.code);
+                assert.equal(assistantFailureState(error), 'setup-required');
+                assert.equal(canRetryAssistantFailure(error), false);
+                assert.equal(assistantFailureMessage(error), failure.message);
+                assert.doesNotMatch(assistantFailureMessage(error), /다시 시도|잠시 뒤|1분 뒤|safe-request-identifier|scope/);
+                return true;
+            }
+        );
+    }
+    assert.equal(submitted, failures.length);
+});
+
+test('missing configuration and provider setup fallbacks retain a non-retry state', () => {
+    const missing = new AssistantApiError('AI_NOT_CONFIGURED', undefined, 120);
+    assert.equal(assistantFailureState(missing), 'unconfigured');
+    assert.equal(canRetryAssistantFailure(missing), false);
+    assert.equal(assistantFailureMessage(missing), missing.message);
+    const expectedReasons = [
+        ['AI_AUTH_FAILED', '인증'],
+        ['AI_PERMISSION_DENIED', '권한'],
+        ['AI_PROVIDER_QUOTA', '예산'],
+        ['AI_MODEL_UNAVAILABLE', '연결'],
+        ['AI_PROVIDER_REQUEST_REJECTED', '요청 설정']
+    ];
+    for (const [code, reason] of expectedReasons) {
+        const failure = new AssistantApiError(code);
+        assert.equal(assistantFailureState(failure), 'setup-required');
+        assert.equal(canRetryAssistantFailure(failure), false);
+        assert.ok(assistantFailureMessage(failure).includes(reason));
+        assert.doesNotMatch(assistantFailureMessage(failure), /잠시 뒤|다시 시도/);
+    }
+});
+
+test('temporary provider throttling is retryable service congestion rather than the portal question quota', async (context) => {
+    const message = 'AI 서비스에 요청이 몰리고 있어요. 잠시 기다린 뒤 다시 질문해 주세요.';
+    context.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+        const url = String(input);
+        if (url === '/assets/portal/config.json') {
+            return new Response(JSON.stringify({ assistantEndpoint: 'https://guide.example.com' }));
+        }
+        if (url.endsWith('/api/status')) {
+            return new Response(JSON.stringify({ configured: true }));
+        }
+        return new Response(JSON.stringify({
+            error: { code: 'AI_PROVIDER_RATE_LIMIT', message, providerStatus: 429 }
+        }), { status: 503 });
+    });
+    const client = new AssistantClient(catalog);
+    await client.checkStatus();
+    await assert.rejects(
+        client.ask('프로젝트를 설명해 주세요.', [], undefined, new AbortController().signal),
+        (error: unknown) => {
+            assert.ok(error instanceof AssistantApiError);
+            assert.equal(assistantFailureState(error), 'service-busy');
+            assert.notEqual(assistantFailureState(error), 'limited');
+            assert.equal(canRetryAssistantFailure(error), true);
+            assert.equal(assistantFailureMessage(error), message);
+            assert.equal(error.quotaScope, undefined);
             return true;
         }
     );

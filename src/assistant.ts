@@ -30,7 +30,15 @@ export interface RequestMessage {
     content: string;
 }
 
-export type AssistantConnection = 'checking' | 'ready' | 'unconfigured' | 'offline' | 'waiting' | 'limited';
+export type AssistantConnection =
+    | 'checking'
+    | 'ready'
+    | 'unconfigured'
+    | 'offline'
+    | 'waiting'
+    | 'limited'
+    | 'setup-required'
+    | 'service-busy';
 export type QuotaScope = 'global' | 'visitor';
 
 export const MAX_ASSISTANT_REQUEST_BYTES = 16_384;
@@ -41,11 +49,30 @@ const connectionLabels: Record<AssistantConnection, string> = {
     unconfigured: '지금은 AI 안내를 준비하고 있어요.',
     offline: '연결이 잠시 어려워요. 다시 시도할 수 있어요.',
     waiting: '질문에 맞는 답변을 준비하고 있어요.',
-    limited: '안내자는 연결되어 있어요. 질문은 잠시 기다려 주세요.'
+    limited: '안내자는 연결되어 있어요. 질문은 잠시 기다려 주세요.',
+    'setup-required': '안내자 연결 설정을 확인하고 있어요.',
+    'service-busy': '안내자 응답이 잠시 밀리고 있어요.'
 };
+
+const setupRequiredCodes = new Set([
+    'AI_AUTH_FAILED',
+    'AI_PERMISSION_DENIED',
+    'AI_PROVIDER_QUOTA',
+    'AI_MODEL_UNAVAILABLE',
+    'AI_PROVIDER_REQUEST_REJECTED'
+]);
 
 const errorLabels: Record<string, string> = {
     AI_NOT_CONFIGURED: '지금은 AI 안내를 준비하고 있어요. 프로젝트 카드와 공개 자료는 바로 둘러볼 수 있어요.',
+    AI_AUTH_FAILED: '안내자의 연결 인증을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
+    AI_PERMISSION_DENIED: '안내자 이용 권한을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
+    AI_PROVIDER_QUOTA: '안내자의 이용 예산을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
+    AI_MODEL_UNAVAILABLE: '선택한 안내자 연결을 사용할 수 없어요. 연결 설정을 확인해야 해요.',
+    AI_PROVIDER_REQUEST_REJECTED: '안내자의 요청 설정을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
+    AI_PROVIDER_RATE_LIMIT: '안내자에 질문이 몰리고 있어요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
+    AI_TIMEOUT: '답변을 기다리는 시간이 길어졌어요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
+    AI_CONNECTION_FAILED: '안내자 연결이 원활하지 않아요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
+    AI_RUNTIME_ERROR: '안내자가 답변을 마무리하지 못했어요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
     OUT_OF_SCOPE:
         '이 안내자는 이곳의 프로젝트와 제작 과정에 관해서만 답해요. 궁금한 작업을 골라 다시 물어봐 주세요.',
     RATE_LIMITED: '지금은 질문을 잠시 쉬어 갈 시간이에요. 아래에 표시된 사용량을 확인해 주세요.',
@@ -203,6 +230,12 @@ export class AssistantApiError extends Error {
 }
 
 export function assistantFailureState(error: AssistantApiError): AssistantConnection {
+    if (setupRequiredCodes.has(error.code)) {
+        return 'setup-required';
+    }
+    if (error.code === 'AI_PROVIDER_RATE_LIMIT') {
+        return 'service-busy';
+    }
     if (error.status === 429 || error.code === 'QUOTA_EXCEEDED' || error.code === 'RATE_LIMITED') {
         return 'limited';
     }
@@ -224,6 +257,9 @@ export function assistantFailureState(error: AssistantApiError): AssistantConnec
 }
 
 export function canRetryAssistantFailure(error: AssistantApiError): boolean {
+    if (setupRequiredCodes.has(error.code) || error.code === 'AI_NOT_CONFIGURED') {
+        return false;
+    }
     return ![
         'OUT_OF_SCOPE',
         'INSUFFICIENT_EVIDENCE',
@@ -231,6 +267,18 @@ export function canRetryAssistantFailure(error: AssistantApiError): boolean {
         'INVALID_INPUT',
         'BODY_TOO_LARGE'
     ].includes(error.code);
+}
+
+export function assistantFailureMessage(error: AssistantApiError): string {
+    if (setupRequiredCodes.has(error.code) || error.code === 'AI_NOT_CONFIGURED') {
+        // Keep the server's distinct, safe explanation; a timed retry cannot fix these settings.
+        return error.message;
+    }
+    const evidenceHint =
+        error.code === 'INSUFFICIENT_EVIDENCE'
+            ? '궁금한 화면이나 기능 하나를 골라 조금 더 구체적으로 물어봐 주세요.'
+            : '';
+    return [error.message, retryAfterText(error.retryAfter), evidenceHint].filter(Boolean).join(' ');
 }
 
 export function retryAfterText(seconds: number | undefined): string {
@@ -810,19 +858,21 @@ export class AssistantController {
             }
             const failure =
                 error instanceof AssistantApiError ? error : new AssistantApiError('NETWORK_ERROR');
-            this.showQuota(failure.quota, failure.quotaScope, failure.retryAfter);
-            const retryHint = retryAfterText(failure.retryAfter);
-            const evidenceHint =
-                failure.code === 'INSUFFICIENT_EVIDENCE'
-                    ? '궁금한 화면이나 기능 하나를 골라 조금 더 구체적으로 물어봐 주세요.'
-                    : '';
+            const state = assistantFailureState(failure);
+            if (state === 'setup-required' || state === 'unconfigured') {
+                this.quota.textContent = '프로젝트와 공개 자료는 계속 둘러볼 수 있어요.';
+            } else if (state === 'service-busy') {
+                this.quota.textContent = '질문은 그대로 남아 있어요.';
+            } else {
+                this.showQuota(failure.quota, failure.quotaScope, failure.retryAfter);
+            }
             this.showError(
-                [failure.message, retryHint, evidenceHint].filter(Boolean).join(' '),
+                assistantFailureMessage(failure),
                 question,
                 projectId,
                 canRetryAssistantFailure(failure)
             );
-            this.setConnection(assistantFailureState(failure));
+            this.setConnection(state);
         } finally {
             if (this.activeRequest === controller) {
                 this.activeRequest = null;
