@@ -71,7 +71,8 @@
                 "CSS",
                 "UI 상태"
             ],
-            "featured": false
+            "featured": false,
+            "showInPortal": false
         },
         {
             "id": "parisbagutte-replicas",
@@ -86,7 +87,8 @@
                 "CSS",
                 "스타일 변주"
             ],
-            "featured": false
+            "featured": false,
+            "showInPortal": false
         },
         {
             "id": "frontend-lab",

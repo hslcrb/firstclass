@@ -164,11 +164,10 @@ class Portal {
         this.preferences = preferences;
         const params = new URLSearchParams(location.search);
         if (params.has('category') || params.has('q')) {
-            this.preferences.category = isCategory(params.get('category'))
-                ? (params.get('category') as Category)
-                : 'all';
+            this.preferences.category = this.availableCategory(params.get('category'));
             this.preferences.query = (params.get('q') ?? '').slice(0, 1200);
         }
+        this.preferences.category = this.availableCategory(this.preferences.category);
         this.normalizeReplicaSelection();
         this.assistant = new AssistantController({
             catalog,
@@ -213,12 +212,13 @@ class Portal {
         window.addEventListener('popstate', () => {
             const params = new URLSearchParams(location.search);
             const category = params.get('category');
-            this.preferences.category = isCategory(category) ? category : 'all';
+            this.preferences.category = this.availableCategory(category);
             this.preferences.query = (params.get('q') ?? '').slice(0, 1200);
             this.setMode('search');
             this.input.value = this.preferences.query;
             this.searchHistoryStarted = false;
             this.renderFilters();
+            this.syncLocation('replace');
             void this.storage.savePreferences(this.preferences);
         });
         for (const button of document.querySelectorAll<HTMLButtonElement>('[data-brand]')) {
@@ -406,11 +406,18 @@ class Portal {
 
     private updateComposerStatus(): void {
         element('composer-status').textContent =
-            this.mode === 'ai' ? this.aiStatus : '프로젝트명, 기술, 디자인 스타일로 찾아보세요.';
+            this.mode === 'ai' ? this.aiStatus : '프로젝트명, 기술, 분야로 찾아보세요.';
+    }
+
+    private availableCategory(value: unknown): Category {
+        return isCategory(value) &&
+            (value === 'all' || this.catalog.projects.some((project) => project.category === value))
+            ? value
+            : 'all';
     }
 
     private selectCategory(category: Category): void {
-        this.preferences.category = category;
+        this.preferences.category = this.availableCategory(category);
         this.searchHistoryStarted = false;
         this.setMode('search');
         this.renderFilters();
@@ -446,6 +453,16 @@ class Portal {
         const { category, query } = this.preferences;
         const projects = filterProjects(this.catalog, category, query);
         for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-category]')) {
+            const count =
+                button.dataset.category === 'all'
+                    ? this.catalog.projects.length
+                    : this.catalog.projects.filter((project) => project.category === button.dataset.category)
+                          .length;
+            const counter = button.querySelector('.nav-count');
+            if (counter) {
+                counter.textContent = String(count).padStart(2, '0');
+            }
+            button.hidden = count === 0;
             const active = button.dataset.category === category;
             button.classList.toggle('is-active', active);
             button.setAttribute('aria-pressed', String(active));
@@ -462,7 +479,9 @@ class Portal {
         this.grid.replaceChildren(...projects.map((project) => this.renderProject(project)));
         this.grid.setAttribute('aria-busy', 'false');
         this.grid.setAttribute('aria-label', `${categoryLabels[category]} ${projects.length}개`);
-        this.explorer.hidden = category !== 'replicas';
+        this.explorer.hidden =
+            category !== 'replicas' ||
+            !this.catalog.projects.some((project) => project.category === 'replicas');
         if (this.explorer.hidden && this.loadedPreviewRoute) {
             this.preview.removeAttribute('src');
             this.loadedPreviewRoute = null;

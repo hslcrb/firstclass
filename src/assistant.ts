@@ -68,7 +68,8 @@ const errorLabels: Record<string, string> = {
     AI_PERMISSION_DENIED: '안내자 이용 권한을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
     AI_PROVIDER_QUOTA: '안내자의 이용 예산을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
     AI_MODEL_UNAVAILABLE: '선택한 안내자 연결을 사용할 수 없어요. 연결 설정을 확인해야 해요.',
-    AI_PROVIDER_REQUEST_REJECTED: '안내자의 요청 설정을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
+    AI_PROVIDER_REQUEST_REJECTED:
+        '안내자의 요청 설정을 확인해야 해요. 프로젝트와 공개 자료는 계속 둘러볼 수 있어요.',
     AI_PROVIDER_RATE_LIMIT: '안내자에 질문이 몰리고 있어요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
     AI_TIMEOUT: '답변을 기다리는 시간이 길어졌어요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
     AI_CONNECTION_FAILED: '안내자 연결이 원활하지 않아요. 질문은 남겨 두었으니 다시 시도할 수 있어요.',
@@ -629,7 +630,7 @@ export class AssistantController {
         );
         const suggestions = node('div', 'assistant-suggestions');
         const prompts = [
-            '모작은 어떤 방식으로 비교하면 좋을까요?',
+            '대표 프로젝트를 어떤 순서로 살펴보면 좋을까요?',
             '세종문화회관 리뉴얼과 디지털트윈은 어떻게 다른가요?',
             '헤트라스 상세페이지의 디자인 과정을 알려 주세요.'
         ];
