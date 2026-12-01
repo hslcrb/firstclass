@@ -59,36 +59,6 @@
             "featured": true
         },
         {
-            "id": "burgerking-replicas",
-            "title": "버거킹 UI 모작",
-            "category": "replicas",
-            "description": "로그인과 회원가입의 작은 상태까지. 기본 화면과 24가지 스타일 변주를 비교하는 UI 모작입니다.",
-            "url": "/burgerking/login.html",
-            "repo": "hslcrb/firstclass",
-            "tags": [
-                "모작",
-                "HTML",
-                "CSS",
-                "UI 상태"
-            ],
-            "featured": false
-        },
-        {
-            "id": "parisbagutte-replicas",
-            "title": "파리바게뜨 UI 모작",
-            "category": "replicas",
-            "description": "같은 화면이 다른 인상을 만드는 과정. 로그인·약관·설정 화면을 기본형과 24가지 스타일로 탐색합니다.",
-            "url": "/parisbagutte/login.html",
-            "repo": "hslcrb/firstclass",
-            "tags": [
-                "모작",
-                "HTML",
-                "CSS",
-                "스타일 변주"
-            ],
-            "featured": false
-        },
-        {
             "id": "himedia-notes",
             "title": "생각을 쌓은 수업 노트",
             "category": "learning",
@@ -762,7 +732,7 @@
     "counts": {
         "publicStarredRepositories": 5,
         "publicRepositories": 6,
-        "projects": 7,
+        "projects": 5,
         "replicaGroups": 50,
         "replicaScreens": 525,
         "stylesPerBrand": 24
