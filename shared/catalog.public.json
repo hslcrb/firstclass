@@ -89,21 +89,6 @@
             "featured": false
         },
         {
-            "id": "frontend-lab",
-            "title": "Frontend Lab",
-            "category": "learning",
-            "description": "강의와 문제풀이, 학습 기록을 연결한 교육 서비스. Blue Renaissance CMS의 제작 과정도 함께 공개합니다.",
-            "url": "https://frontend-lab.rhee.life/",
-            "repo": "hslcrb/frontend-lecture_hslcrb",
-            "tags": [
-                "React",
-                "Cloudflare",
-                "D1",
-                "교육"
-            ],
-            "featured": false
-        },
-        {
             "id": "himedia-notes",
             "title": "생각을 쌓은 수업 노트",
             "category": "learning",
@@ -777,7 +762,7 @@
     "counts": {
         "publicStarredRepositories": 5,
         "publicRepositories": 6,
-        "projects": 8,
+        "projects": 7,
         "replicaGroups": 50,
         "replicaScreens": 525,
         "stylesPerBrand": 24

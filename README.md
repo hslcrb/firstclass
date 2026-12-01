@@ -12,7 +12,7 @@
 | 웹 리뉴얼   | [세종문화회관 리뉴얼](https://renewsejongpac.rhee.life/)                                                                       | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         |
 | 디지털 트윈 | [세종·종로 디지털 트윈](https://live.renewsejongpac.rhee.life/)                                                                | [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) |
 | 모작        | [버거킹 UI](https://first.rhee.life/burgerking/login.html) · [파리바게뜨 UI](https://first.rhee.life/parisbagutte/login.html)  | [firstclass](https://github.com/hslcrb/firstclass)                                 |
-| 학습 기록   | [Frontend Lab](https://frontend-lab.rhee.life/) · [하이미디어 수업 노트](https://github.com/hslcrb/himedia-73days-academy-web) | 아래 출처 목록                                                                     |
+| 학습 기록   | [하이미디어 수업 노트](https://github.com/hslcrb/himedia-73days-academy-web) | 아래 출처 목록                                                                     |
 
 포털의 프로젝트·문서·AI 출처 링크는 **현재 탭**에서 엽니다.
 브랜드 기본 화면과 스타일 변주는 첫 화면부터 모두 **모작**으로 표시합니다.
@@ -32,7 +32,9 @@
 | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         | 세종문화회관 웹 리뉴얼                        |
 
 [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac)는 지정된 디지털 트윈 목적지의 공개 저장소로 별도 포함합니다.
-카탈로그 항목은 **8개**이며 저장소 개수와 같지 않습니다.
+원본 카탈로그 항목은 **8개**, 현재 공개 카드는 **7개**이며 저장소 개수와 같지 않습니다.
+`showInPortal: false`로 지정한 항목은 빌드 시 공개 카드에서 제외하고 원본 기록은 보존합니다.
+Frontend Lab 카드 제외와 후속 선별 과정은 [강사 피드백 반영 개발기](docs/development/2026-12-01-teacher-feedback.md)에 기록합니다.
 모작은 브랜드별 기본형 1개와 스타일 변주 24개, 합계 **50묶음**입니다.
 버거킹 275개와 파리바게뜨 250개를 합친 **525개 HTML 화면 경로**를 정적 배포에 보존합니다.
 525개는 로그인·약관·설정 등의 상태별 화면 수이며 독립 프로젝트 수를 뜻하지 않습니다.
