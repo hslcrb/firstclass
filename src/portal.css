@@ -410,6 +410,8 @@ img {
 }
 
 .hero-section {
+    overflow: clip;
+    overflow-clip-margin: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -497,8 +499,8 @@ h1 > span {
 }
 
 .orbit-two {
-    width: 270px;
-    height: 270px;
+    width: 250px;
+    height: 250px;
     border-style: dashed;
     opacity: 0.65;
     transform: rotateX(62deg) rotate(45deg);
