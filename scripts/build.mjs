@@ -5,6 +5,11 @@ import { resolve } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(await readFile(resolve(root, 'shared/catalog.json'), 'utf8'));
 const { documents, ...publicCatalog } = catalog;
+// Curate the portal without deleting the source catalog, documents or static exercises.
+publicCatalog.projects = catalog.projects
+    .filter((project) => project.showInPortal !== false)
+    .map(({ showInPortal, ...project }) => project);
+publicCatalog.counts = { ...catalog.counts, projects: publicCatalog.projects.length };
 await writeFile(resolve(root, 'shared/catalog.public.json'), `${JSON.stringify(publicCatalog, null, 4)}\n`);
 await mkdir(resolve(root, 'assets/portal'), { recursive: true });
 await build({
@@ -44,5 +49,5 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     });
 }
 console.log(
-    `Static build ready: ${catalog.counts.replicaScreens} preserved replica screens, ${catalog.projects.length} projects.`
+    `Static build ready: ${catalog.counts.replicaScreens} preserved replica screens, ${publicCatalog.projects.length} visible projects (${catalog.projects.length} source records).`
 );

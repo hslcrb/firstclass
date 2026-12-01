@@ -101,7 +101,8 @@
                 "D1",
                 "교육"
             ],
-            "featured": false
+            "featured": false,
+            "showInPortal": false
         },
         {
             "id": "himedia-notes",
