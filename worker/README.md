@@ -9,7 +9,7 @@
 - Durable Object 바인딩: `QUOTAS`
 - 최초 Durable Object 마이그레이션: `new_sqlite_classes: ["QuotaDurableObject"]`
 - Node.js 호환 플래그: `nodejs_compat`
-- 권장 compatibility date: `2026-12-01`
+- 검증·배포 compatibility date: `2026-07-30`
 - 패키지: `@strands-agents/sdk@1.27.0`, `openai@6.45.0`, `zod@4.5.4`, `@aws/bedrock-token-generator@1.1.0`
 - 빌드 도구: Node.js 22 이상, TypeScript, esbuild
 - `OPENAI_API_KEY`: Worker secret. 브라우저 환경변수·정적 파일·IndexedDB에 넣지 않는다.
@@ -29,10 +29,10 @@ esbuild는 `platform: 'neutral'`, `conditions: ['workerd', 'browser']`, `mainFie
 
 ```json
 {
-  "configured": false,
-  "limits": { "minute": 3, "hour": 20, "day": 50 },
-  "storage": "durable-object",
-  "dayTimezone": "Asia/Seoul"
+    "configured": false,
+    "limits": { "minute": 3, "hour": 20, "day": 50 },
+    "storage": "durable-object",
+    "dayTimezone": "Asia/Seoul"
 }
 ```
 
@@ -42,9 +42,9 @@ esbuild는 `platform: 'neutral'`, `conditions: ['workerd', 'browser']`, `mainFie
 
 ```json
 {
-  "message": "세종문화회관 리뉴얼과 디지털 트윈은 어떻게 다른가요?",
-  "projectId": "sejong-renewal",
-  "history": [{ "role": "user", "content": "리뉴얼 프로젝트를 보고 있어요." }]
+    "message": "세종문화회관 리뉴얼과 디지털 트윈은 어떻게 다른가요?",
+    "projectId": "sejong-renewal",
+    "history": [{ "role": "user", "content": "리뉴얼 프로젝트를 보고 있어요." }]
 }
 ```
 

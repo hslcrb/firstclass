@@ -2,10 +2,10 @@
 
 Created 2026-12-01 with the built-in `image_gen` tool, following the `imagegen` skill. These are original AI-generated raster assets for the firstclass portal; no reference image or external stock asset was used. The generator returned 1254 × 1254 PNG files with actual alpha transparency. ImageMagick resized and encoded the selected outputs as WebP (quality 90, lossless alpha); no compositing, recoloring, or generated-background replacement was applied to the deliverables.
 
-| File | Size | Bytes | Intended use |
-| --- | --- | ---: | --- |
-| `assets/portal/clay-folder-group.webp` | 640 × 640 | 29,048 | Decorative hero ornament, about 180–240 CSS pixels wide |
-| `assets/portal/clay-assistant-bubble.webp` | 256 × 256 | 6,662 | Assistant entry point, about 48–100 CSS pixels wide |
+| File                                       | Size      |  Bytes | Intended use                                            |
+| ------------------------------------------ | --------- | -----: | ------------------------------------------------------- |
+| `assets/portal/clay-folder-group.webp`     | 640 × 640 | 29,048 | Decorative hero ornament, about 180–240 CSS pixels wide |
+| `assets/portal/clay-assistant-bubble.webp` | 256 × 256 |  6,662 | Assistant entry point, about 48–100 CSS pixels wide     |
 
 Both outputs were visually reviewed. Alpha channels span fully transparent to fully opaque. Provide an empty `alt` when the surrounding interface already names their purpose; these are decorative imagery rather than status or navigation labels.
 
@@ -37,3 +37,12 @@ Color palette: softly luminous periwinkle blue with rich ultramarine shading; wa
 Constraints: no text, no letters, no faces, no eyes, no robot, no emoji, no logos, no watermark, no decorative extras, no glass, no border, no rectangular backdrop.
 ```
 
+## Actual project previews
+
+The three card images are captures of the actual user-provided project destinations, inspected in the connected browser on 2026-12-01. They are not generated project mockups. The digital twin capture was taken after the real city scene finished loading. The JPEG captures were resized and encoded as WebP; the site content itself was not edited.
+
+| File                   | Captured source                        |
+| ---------------------- | -------------------------------------- |
+| `project-detail.webp`  | https://first.sangse.rhee.life/        |
+| `project-renewal.webp` | https://renewsejongpac.rhee.life/      |
+| `project-twin.webp`    | https://live.renewsejongpac.rhee.life/ |

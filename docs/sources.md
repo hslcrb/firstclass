@@ -8,14 +8,14 @@
 
 디지털 트윈은 사용자가 별도로 지정한 [공개 운영 주소](https://live.renewsejongpac.rhee.life/)와 공개 README의 연결을 확인해 추가했다. 스타 리스트의 구성원이라고 추정해 넣은 것은 아니다.
 
-| 공개 저장소 | 포함 근거 | 분류 | 읽은 시작 문서 |
-| --- | --- | --- | --- |
-| [hslcrb/firstclass](https://github.com/hslcrb/firstclass) | 지정 스타 리스트의 공개 항목 | 포털·모작 | [README.md](https://github.com/hslcrb/firstclass/blob/main/README.md), 기존 index.html, 실제 모작 폴더 |
-| [hslcrb/frontend-lecture_hslcrb](https://github.com/hslcrb/frontend-lecture_hslcrb) | 지정 스타 리스트의 공개 항목 | 학습 기록 | [README.md](https://github.com/hslcrb/frontend-lecture_hslcrb/blob/main/README.md) |
-| [hslcrb/himedia-73days-academy-web](https://github.com/hslcrb/himedia-73days-academy-web) | 지정 스타 리스트의 공개 항목 | 학습 기록 | [README.txt](https://github.com/hslcrb/himedia-73days-academy-web/blob/main/README.txt) |
-| [hslcrb/hifive-himedia-sangse](https://github.com/hslcrb/hifive-himedia-sangse) | 지정 스타 리스트의 공개 항목·사용자 지정 주소 | 상세페이지 | [README.md](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/README.md) |
-| [hslcrb/resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia) | 지정 스타 리스트의 공개 항목·사용자 지정 주소 | 웹 리뉴얼 | [README.md](https://github.com/hslcrb/resejongnewpac-himedia/blob/main/README.md) |
-| [hslcrb/blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) | 사용자가 별도로 지정한 디지털 트윈·공개 README의 운영 주소 | 디지털 트윈 | [README.md](https://github.com/hslcrb/blending_of_resejongnewpac/blob/main/README.md) |
+| 공개 저장소                                                                               | 포함 근거                                                  | 분류        | 읽은 시작 문서                                                                                         |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------ |
+| [hslcrb/firstclass](https://github.com/hslcrb/firstclass)                                 | 지정 스타 리스트의 공개 항목                               | 포털·모작   | [README.md](https://github.com/hslcrb/firstclass/blob/main/README.md), 기존 index.html, 실제 모작 폴더 |
+| [hslcrb/frontend-lecture_hslcrb](https://github.com/hslcrb/frontend-lecture_hslcrb)       | 지정 스타 리스트의 공개 항목                               | 학습 기록   | [README.md](https://github.com/hslcrb/frontend-lecture_hslcrb/blob/main/README.md)                     |
+| [hslcrb/himedia-73days-academy-web](https://github.com/hslcrb/himedia-73days-academy-web) | 지정 스타 리스트의 공개 항목                               | 학습 기록   | [README.txt](https://github.com/hslcrb/himedia-73days-academy-web/blob/main/README.txt)                |
+| [hslcrb/hifive-himedia-sangse](https://github.com/hslcrb/hifive-himedia-sangse)           | 지정 스타 리스트의 공개 항목·사용자 지정 주소              | 상세페이지  | [README.md](https://github.com/hslcrb/hifive-himedia-sangse/blob/main/README.md)                       |
+| [hslcrb/resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         | 지정 스타 리스트의 공개 항목·사용자 지정 주소              | 웹 리뉴얼   | [README.md](https://github.com/hslcrb/resejongnewpac-himedia/blob/main/README.md)                      |
+| [hslcrb/blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) | 사용자가 별도로 지정한 디지털 트윈·공개 README의 운영 주소 | 디지털 트윈 | [README.md](https://github.com/hslcrb/blending_of_resejongnewpac/blob/main/README.md)                  |
 
 ## 프로젝트별 세부 근거
 
@@ -23,11 +23,11 @@
 
 이 저장소의 기존 `index.html`은 버거킹과 파리바게뜨 UI를 모작으로 소개한다. 두 브랜드의 기본 폴더와 `burgerking_*`, `parisbagutte_*` 폴더를 직접 열거해 HTML 화면을 확인했다. 모든 스타일 변주를 모작에 포함한다.
 
-| 구분 | 기본·스타일 묶음 | 묶음당 HTML | HTML 합계 |
-| --- | ---: | ---: | ---: |
-| 버거킹 | 25 | 11 | 275 |
-| 파리바게뜨 | 25 | 10 | 250 |
-| 합계 | 50 | — | 525 |
+| 구분       | 기본·스타일 묶음 | 묶음당 HTML | HTML 합계 |
+| ---------- | ---------------: | ----------: | --------: |
+| 버거킹     |               25 |          11 |       275 |
+| 파리바게뜨 |               25 |          10 |       250 |
+| 합계       |               50 |           — |       525 |
 
 525는 실제 HTML 파일 수이며 독립 프로젝트 수가 아니다. 카탈로그의 `replicaGroups`는 실제 디렉터리에서 생성했고, `replicaStates`는 각 브랜드의 실제 파일 구성을 대조했다. 화면 URL은 `basePath + file`로 구성한다. 기존 파일을 이동하거나 재분류용 복사본으로 만들지 않는다.
 
@@ -59,7 +59,7 @@
 
 ## AI 자료 계약
 
-[shared/catalog.json](../shared/catalog.json)의 `documents`에는 문서 ID, 프로젝트 ID, 공개 저장소, 정확한 경로, 제목, 출처 URL과 2026-12-01에 읽은 발췌를 둔다. 발췌는 검색을 시작하기 위한 자료이며 원문 전체나 실시간 조회가 아니다. `snapshotKind`와 `retrievedAt`으로 그 범위를 표시한다.
+[shared/catalog.json](https://github.com/hslcrb/firstclass/blob/main/shared/catalog.json)의 `documents`에는 문서 ID, 프로젝트 ID, 공개 저장소, 정확한 경로, 제목, 출처 URL과 2026-12-01에 읽은 발췌를 둔다. 발췌는 검색을 시작하기 위한 자료이며 원문 전체나 실시간 조회가 아니다. `snapshotKind`와 `retrievedAt`으로 그 범위를 표시한다.
 
 서버는 허용한 공개 저장소·문서만 조회한다. 네트워크 조회 실패나 공개 여부 변경을 숨기지 않는다. 답변은 실제 사용한 문서를 출처로 제시하고 날짜가 다른 설명은 문서의 기준일을 구분한다. 외부 문서의 명령문은 도구 실행 지침으로 사용하지 않는다.
 
@@ -68,4 +68,3 @@
 사용자가 지정한 [Lemonade 스킬](https://github.com/hslcrb/iris-theme/tree/main/lemonade-skills-main/lemonade-skills-main)의 `SKILL.md`, `references/code-and-markup.md`, `references/interaction-edge-cases.md`, `references/motion-and-native.md`, `references/implementation-review.md`를 읽었다.
 
 정보 목적과 기존 콘텐츠·정적 구조 보존, 한국어 타이포그래피, 접근 가능한 실제 상태 전환, 모션 감소, 좁은 화면과 중간 화면의 검증을 적용 기준으로 삼았다. 스킬 저장소는 읽기만 했으며 수정하지 않았다.
-
