@@ -86,6 +86,12 @@ AI 관련 카드의 경우 기존 응답 파서·저장 대화 복원·최종 �
 설치된 `/usr/bin/chromium`을 지정한 재시도도 실제 실행 파일 `/usr/lib/chromium/chromium`이 없어 종료됐다.
 이는 브라우저 실행 환경의 제약이며 UI 검증 통과로 기록하지 않는다. 실제 배포 브라우저 검증은 최종 카드 선별 뒤 별도로 기록한다.
 
+### 마이크로 변경 기록
+
+- [PR #7](https://github.com/hslcrb/firstclass/pull/7): UI 모작 카드와 메인 탐색 동선 제외.
+- [`a0e97e5`](https://github.com/hslcrb/firstclass/commit/a0e97e58f9118c7dfa7c1bd729325f231d04d37f): 원본 보존, 공개 카드 선별, 카테고리 복원과 화면 수치 정리.
+- 후속 문서 커밋에 검증 범위와 PR 연결을 별도로 남겼다.
+
 ## 후속 단계
 
 외부 수업 노트 카드만 제외하면 최종 공개 카드는 4개가 된다.
