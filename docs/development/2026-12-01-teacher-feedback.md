@@ -71,7 +71,8 @@ URL 첫 진입, 저장된 선호 설정, 뒤로/앞으로 가기, 카테고리 �
 메뉴 수치는 공개 프로젝트 수에서 계산하도록 바꿔 이후 카드 선별에도 숫자가 따라오게 했다.
 
 AI 관련 카드의 경우 기존 응답 파서·저장 대화 복원·최종 렌더링이 모두 공개 카탈로그로 ID를 재검증한다.
-이 경로를 그대로 사용하며 새 카드 노출만 막는다. 기존 대화 본문·과거 출처·Worker의 원본 지식은 삭제하지 않는다.
+이 경로를 그대로 사용하며 카드 노출을 정리한다. 저장된 대화 본문·출처 데이터·Worker의 원본 지식은 삭제하지 않는다.
+화면의 관련 프로젝트 카드와 출처 링크는 공개 카탈로그를 기준으로 다시 검증하므로, 제외한 외부 저장소의 과거 출처 링크는 화면에서 생략될 수 있다.
 
 ### 실제 확인
 
@@ -122,7 +123,7 @@ README의 대표 목적지 표와 현재 안내 문서는 공개 카드 4개를 
 
 - 제외한 네 카드의 제목 검색과 `replicas`·`learning` 필터가 해당 카드를 반환하지 않았다.
 - 새 AI 응답 및 저장된 관련 카드의 ID 재검증에서 제외한 네 ID가 사라지고 남긴 프로젝트만 유지됐다.
-- 원본 8개 설명과 문서, 50묶음 및 화면 상태 데이터는 선별 표시 외에 변경되지 않았다.
+- 원본 카탈로그의 8개 프로젝트 설명과 문서 스냅샷, 50묶음 및 화면 상태 데이터는 선별 표시 외에 변경되지 않았다.
 - 모작 HTML 525개가 `dist/`에 모두 존재하고 각각 원본 파일과 바이트 단위로 같았다.
 - 모작 폴더·아카이브·별도 스타일 탐색기에는 변경된 파일이 없다.
 - 정적 HTML의 공개 모작·학습 분류 버튼은 모두 제거됐다.
@@ -136,4 +137,88 @@ PR #7의 운영 배포에서 공개 카드 5개와 모작 카드 제외 상태�
 남아 있던 `배움과 기록 01`을 실제 클릭하고 홈 링크로 다시 진입했을 때 수업 노트 1개가 복원되는 것을 확인했다.
 이 상태를 두어 마지막 카드 제외 뒤 기존 저장 분류가 정상적으로 전체 목록으로 돌아오는지 확인한다.
 
-최종 배포 확인과 화면 캡처는 다음 기록에 이어서 남긴다.
+### 마이크로 변경 기록
+
+- [PR #8](https://github.com/hslcrb/firstclass/pull/8): 수업 노트 카드 제외와 최종 4개 공개 목록.
+- [`d6c5fbb`](https://github.com/hslcrb/firstclass/commit/d6c5fbb2dd8001155325f8b5753625dda0f89c83): 카드 선별, 안내 문서와 코드 검증 기록.
+- 병합 커밋 [`9159506`](https://github.com/hslcrb/firstclass/commit/91595060ea6cc968aaefc7753b48f73835dc3645)의 Vercel 운영 배포 `dpl_5aTj22fYNZK8meGgj981HWkazrXj`가 READY이며 `first.rhee.life` 별칭이 연결됐음을 확인했다.
+
+## 4. 실제 운영 검증과 모바일 잔여 배치 보정
+
+### 실제 사용 동작
+
+연결된 Chrome에서 운영 도메인을 직접 사용했다. 3단계에서 저장해 둔 `learning` 상태로 새로고침하자 URL이 `/`로 정상화되고 공개 카드 4개가 나타났다.
+`?category=replicas`로 직접 진입해도 공개 카드 4개와 전체 분류가 표시되며 URL이 `/`로 돌아왔다.
+모작 탐색기는 접근성 트리에서 노출되지 않았다.
+
+네 제거 대상의 제목을 검색 입력란에 각각 입력했다. `Frontend Lab`, `버거킹`, `파리바게뜨`, `생각을 쌓은 수업 노트` 모두 0개와 기존 빈 상태 안내를 표시했다.
+전체 프로젝트 보기로 4개가 복원됐다. 키보드 Enter로 상세페이지 분류를 선택하면 1개, 뒤로가기는 4개, 앞으로가기는 다시 1개였다.
+모바일 상세페이지 버튼도 1개를 표시했고 전체 버튼으로 4개를 복원했다.
+
+실제 대표 이미지 3장이 모두 로드됐고 공개 결과물 링크에는 새 탭 대상이 없었다.
+최근 수집한 오류 로그에는 브라우저 확장 프로그램의 `content.js` 중복 선언 오류가 있었으나, 해당 표본에서 firstclass 애플리케이션 코드 오류는 관찰하지 못했다.
+이 오류를 사이트 버그로 분류하거나 수정하지 않았다. 기존 사용자 대화를 지우거나 유료 AI 요청을 새로 보내지 않았다.
+
+### 화면 크기와 캡처
+
+| 뷰포트 너비 | 문서 clientWidth | 문서 scrollWidth | 공개 카드 |
+| --- | --- | --- | --- |
+| 1440px | 1425px | 1425px | 4개 |
+| 768px | 753px | 753px | 4개 |
+| 390px | 375px | 375px | 4개 |
+
+세 너비에서 가로 넘침이 없었다. 데스크톱의 대표 작업 3열, 태블릿 분류 버튼, 모바일의 대표 작업 세로 흐름을 직접 확인했다.
+카드 선별 이후의 실제 운영 캡처다. 아래 모바일 캡처는 다음 폭 보정 **이전**의 관찰 자료다.
+
+- [데스크톱 1440px](../../.lemonade/teacher-feedback/desktop-1440.jpg)
+- [태블릿 768px](../../.lemonade/teacher-feedback/tablet-768.jpg)
+- [모바일 390px · 폭 보정 전](../../.lemonade/teacher-feedback/mobile-390-before-layout-fix.jpg)
+
+### 남은 카드 한 장의 폭
+
+모바일에서 모작·학습 카드가 빠진 뒤 마지막 First Class 카드 한 장만 기존 2열 compact 배치의 반 칸에 남았다.
+390px 화면에서 카드 영역은 348px인데 이 카드 너비는 169.5px이었다. 제목과 설명이 불필요하게 좁게 접히고 옆에 빈 칸이 남았다.
+
+필터링 결과에 compact 카드가 정확히 하나일 때만 `has-single-compact` 상태를 부여했다.
+650px 이하에서 해당 카드가 전체 열을 쓰도록 하고 기존 280px 최소 높이를 해제했다.
+특정 프로젝트 ID나 ‘항상 네 번째’라는 위치에 의존하지 않으며 검색 결과에서도 같은 기준을 사용한다.
+여러 compact 카드가 있는 경우의 2열 배치와 데스크톱·태블릿 배치는 유지한다.
+
+이 작은 보정 후 타입 검사와 정적 빌드가 통과했다.
+
+### 폭 보정의 실제 미리보기 확인
+
+[PR #9](https://github.com/hslcrb/firstclass/pull/9)의 코드 커밋 [`efaf8bb`](https://github.com/hslcrb/firstclass/commit/efaf8bb42ad83deca1a9cfdfb604ff1849a475ec)으로 생성된 Vercel 미리보기 `dpl_A3Rv8Jv1pVUMMG8Ymo4zbFYzeYDj`가 READY인 것을 확인했다.
+[해당 미리보기](https://firstclass-ok9hwlupl-hslcrbs-projects.vercel.app/)를 Chrome에서 열어 390px로 검증했다.
+이 실행에서 카드 영역과 compact 카드 폭은 **둘 다 333px**으로 같았으며, 문서 clientWidth/scrollWidth도 **375/375px**로 같았다.
+
+실제 검색 입력으로 상태 변경도 확인했다.
+
+| 검색 | 결과 카드 | 단일 compact 상태 | 확인 |
+| --- | --- | --- | --- |
+| 전체 | 4개 | 켜짐 | 마지막 카드가 전체 폭 사용 |
+| 세종 | 2개 | 꺼짐 | 대표 작업 두 개만 표시 |
+| First Class | 1개 | 켜짐 | 검색 결과 한 장도 전체 폭 사용 |
+| Frontend Lab | 0개 | 꺼짐 | 빈 상태 표시 |
+
+전체 프로젝트 보기로 복원한 뒤 [폭 보정 후 모바일 캡처](../../.lemonade/teacher-feedback/mobile-390-after-layout-fix-preview.jpg)를 남겼다.
+이 캡처는 Vercel 미리보기이며 개발 도구와 검색 후 포커스 표시가 함께 보인다. 앞의 운영 캡처와 구분한다.
+임시 뷰포트 설정을 해제하고 검증용 미리보기 탭을 닫았다.
+
+## 변경 추적과 인계
+
+| 단계 | PR | 코드·문서 커밋 |
+| --- | --- | --- |
+| Frontend Lab 카드 제외 | [#6](https://github.com/hslcrb/firstclass/pull/6) | [`a67047b`](https://github.com/hslcrb/firstclass/commit/a67047b2af39f91f47b964c0eecc045f81225782), [`d53c16e`](https://github.com/hslcrb/firstclass/commit/d53c16ead2f10b6efc2ce8aa0d956218ca7fb57c) |
+| UI 모작 카드와 노출 동선 정리 | [#7](https://github.com/hslcrb/firstclass/pull/7) | [`a0e97e5`](https://github.com/hslcrb/firstclass/commit/a0e97e58f9118c7dfa7c1bd729325f231d04d37f), [`13de44e`](https://github.com/hslcrb/firstclass/commit/13de44eddc1d9962fadaf3266570a5ac535e4bcc) |
+| 외부 수업 노트 카드 제외 | [#8](https://github.com/hslcrb/firstclass/pull/8) | [`d6c5fbb`](https://github.com/hslcrb/firstclass/commit/d6c5fbb2dd8001155325f8b5753625dda0f89c83) |
+| 모바일 잔여 배치·운영 검증 기록 | [#9](https://github.com/hslcrb/firstclass/pull/9) | [`efaf8bb`](https://github.com/hslcrb/firstclass/commit/efaf8bb42ad83deca1a9cfdfb604ff1849a475ec), [후속 문서 커밋 목록](https://github.com/hslcrb/firstclass/pull/9/commits) |
+
+원격 커밋·브랜치·PR·병합은 GitHub REST API로 진행했다. GitHub Actions는 추가하거나 실행하지 않았다.
+각 PR은 해당 단계의 차이만 담고, 원래 운영 배포 연결을 유지한다. 마지막 PR의 병합·운영 배포 식별자는 PR 설명과 Vercel 상태에서 추적한다.
+
+카드를 복원해야 한다면 해당 프로젝트의 `showInPortal: false`를 해제하고 `npm run build`로 공개 JSON을 다시 생성한다.
+모작·학습 분류를 다시 공개하려면 그 공개 분류의 메인 버튼·문구도 함께 검토한다.
+정적 모작 파일과 외부 저장소는 계속 존재하므로 코드나 자료를 다시 만들 필요가 없다.
+
+이 기록은 실제 수행한 단계에 한정한다. Frontend Lab 캡처형 사례 카드 제작, 강사 PDF 재정리와 외부 수업 노트 저장소 변경은 수행하지 않았다.
