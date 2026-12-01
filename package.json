@@ -1,0 +1,33 @@
+{
+    "name": "firstclass-portal",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "build:worker": "node scripts/build-worker.mjs",
+        "dev": "node scripts/dev.mjs",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p worker/tsconfig.json",
+        "test": "node --import tsx --test tests/*.test.ts",
+        "check": "npm run typecheck && npm test && npm run build && npm run build:worker"
+    },
+    "dependencies": {
+        "@aws/bedrock-token-generator": "1.1.0",
+        "@strands-agents/sdk": "1.27.0",
+        "lucide": "1.84.0",
+        "openai": "6.45.0",
+        "zod": "4.5.4"
+    },
+    "devDependencies": {
+        "@cloudflare/workers-types": "5.20261129.1",
+        "@types/node": "26.6.11",
+        "esbuild": "0.28.2",
+        "miniflare": "4.20260730.0",
+        "prettier": "3.10.1",
+        "tsx": "4.23.15",
+        "typescript": "7.0.2"
+    }
+}
