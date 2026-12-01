@@ -96,7 +96,8 @@ Strands Agents TypeScript SDK와 OpenAI Responses API를 사용합니다.
 
 API 설정 주소는 [firstclass-assistant.dlghtp581.workers.dev](https://firstclass-assistant.dlghtp581.workers.dev)입니다.
 최초 구현 검증 후 소유자가 `OPENAI_API_KEY`를 등록했으며 운영 상태 API의 `configured:true`를 확인했습니다.
-실제 모델의 성공 답변·출처 검증은 아직 완료하지 않았습니다. 등록 여부만으로 AI 운영 검증을 완료 처리하지 않습니다.
+2026-12-01 운영 화면에서 실제 모델 답변, 공개 문서 출처, 관련 결과물의 현재 탭 이동, 사용량 차감과 새로고침 뒤 대화 복원을 확인했습니다.
+이번 비교 답변은 2026-12-01 저장 발췌를 사용했고 기준일을 표시했습니다. 세부 증거와 검증 범위는 [개발 기록](docs/development/2026-12-01-portal.md)에 남겼습니다.
 키는 Cloudflare의 해당 Worker **Settings → Variables and Secrets → Type: Secret**에 등록합니다.
 채팅·브라우저 설정·IndexedDB·Git에 키를 입력하지 않습니다.
 `/api/status`의 `configured:true`는 설정 존재를 뜻하며 실제 키 인증·모델 권한·잔여 크레딧의 검증 결과는 아닙니다.
