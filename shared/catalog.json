@@ -118,7 +118,8 @@
                 "UX 리서치",
                 "사이트 분석"
             ],
-            "featured": false
+            "featured": false,
+            "showInPortal": false
         },
         {
             "id": "firstclass",

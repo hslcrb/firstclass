@@ -1,7 +1,7 @@
 # First Class · 작업의 출발점
 
 [First Class](https://first.rhee.life/)는 이호세의 2026년도 채용연계형 현장실습 AI 활용 웹 콘텐츠 실무양성교육 작업을 둘러보는 **중간 길잡이 포털**입니다.
-약 4개월의 모작·상세페이지·웹 리뉴얼·학습 기록과 디지털 트윈을 분류하고, 실제 화면과 공개 코드·제작 문서로 연결합니다.
+약 4개월의 작업에서 상세페이지·웹 리뉴얼·디지털 트윈을 먼저 보여 주고, 실제 화면과 공개 코드·제작 문서로 연결합니다.
 개별 프로젝트의 목적지를 찾고 차이를 이해하는 것이 이 사이트의 역할입니다.
 
 ## 먼저 둘러보기
@@ -11,17 +11,18 @@
 | 상세페이지  | [향을 고르는 상세페이지](https://first.sangse.rhee.life/)                                                                      | [hifive-himedia-sangse](https://github.com/hslcrb/hifive-himedia-sangse)           |
 | 웹 리뉴얼   | [세종문화회관 리뉴얼](https://renewsejongpac.rhee.life/)                                                                       | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         |
 | 디지털 트윈 | [세종·종로 디지털 트윈](https://live.renewsejongpac.rhee.life/)                                                                | [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) |
-| 학습 기록   | [하이미디어 수업 노트](https://github.com/hslcrb/himedia-73days-academy-web) | 아래 출처 목록                                                                     |
+| 프로젝트 포털 | [First Class · 작업의 출발점](https://github.com/hslcrb/firstclass) | 이 저장소 |
 
 포털의 프로젝트·문서·AI 출처 링크는 **현재 탭**에서 엽니다.
-UI 모작 카드는 공개 포털에서 제외했습니다. 학습 산출물인 [전체 정적 화면 목록](archive.html)과 [디자인 스타일 탐색기](style-explorer/)는 기존 주소에 보존합니다.
+강사 피드백에 따라 Frontend Lab·UI 모작 두 개·수업 노트 카드는 공개 포털에서 제외했습니다.
+학습 산출물인 [전체 정적 화면 목록](archive.html)과 [디자인 스타일 탐색기](style-explorer/)는 기존 주소에 보존합니다.
 
 ## 카탈로그의 범위
 
 기준 자료는 [채용연계 2026 스타 리스트](https://github.com/stars/hslcrb/lists/%EC%B1%84%EC%9A%A9%EC%97%B0%EA%B3%84-2026)와 직접 지정한 디지털 트윈입니다.
 2026-12-01에 확인한 스타 리스트의 공개 저장소는 다음 다섯 개입니다.
 
-| 저장소                                                                             | 포털에서 다루는 내용                          |
+| 저장소                                                                             | 원본 카탈로그에 보존한 내용                          |
 | ---------------------------------------------------------------------------------- | --------------------------------------------- |
 | [firstclass](https://github.com/hslcrb/firstclass)                                 | 포털, 버거킹·파리바게뜨 UI 모작과 스타일 변주 |
 | [frontend-lecture_hslcrb](https://github.com/hslcrb/frontend-lecture_hslcrb)       | Frontend Lab과 Blue Renaissance CMS           |
@@ -30,9 +31,9 @@ UI 모작 카드는 공개 포털에서 제외했습니다. 학습 산출물인 
 | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         | 세종문화회관 웹 리뉴얼                        |
 
 [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac)는 지정된 디지털 트윈 목적지의 공개 저장소로 별도 포함합니다.
-원본 카탈로그 항목은 **8개**, 현재 공개 카드는 **5개**이며 저장소 개수와 같지 않습니다.
+원본 카탈로그 항목은 **8개**, 현재 공개 카드는 **4개**이며 저장소 개수와 같지 않습니다.
 `showInPortal: false`로 지정한 항목은 빌드 시 공개 카드에서 제외하고 원본 기록은 보존합니다.
-Frontend Lab·UI 모작 카드 제외와 후속 선별 과정은 [강사 피드백 반영 개발기](docs/development/2026-12-01-teacher-feedback.md)에 기록합니다.
+피드백 해석·카드별 변경·마이크로 커밋과 PR·검증 결과는 [강사 피드백 반영 개발기](docs/development/2026-12-01-teacher-feedback.md)에 기록합니다.
 모작은 브랜드별 기본형 1개와 스타일 변주 24개, 합계 **50묶음**입니다.
 버거킹 275개와 파리바게뜨 250개를 합친 **525개 HTML 화면 경로**를 정적 배포에 보존합니다.
 525개는 로그인·약관·설정 등의 상태별 화면 수이며 독립 프로젝트 수를 뜻하지 않습니다.

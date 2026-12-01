@@ -59,20 +59,6 @@
             "featured": true
         },
         {
-            "id": "himedia-notes",
-            "title": "생각을 쌓은 수업 노트",
-            "category": "learning",
-            "description": "사이트는 왜 이렇게 만들어졌을까. 서비스·마케팅·브랜딩의 목적과 UX 분석을 기록한 AI 기반 웹 수업 자료입니다.",
-            "url": "https://github.com/hslcrb/himedia-73days-academy-web",
-            "repo": "hslcrb/himedia-73days-academy-web",
-            "tags": [
-                "수업 기록",
-                "UX 리서치",
-                "사이트 분석"
-            ],
-            "featured": false
-        },
-        {
             "id": "firstclass",
             "title": "First Class · 작업의 출발점",
             "category": "portal",
@@ -732,7 +718,7 @@
     "counts": {
         "publicStarredRepositories": 5,
         "publicRepositories": 6,
-        "projects": 5,
+        "projects": 4,
         "replicaGroups": 50,
         "replicaScreens": 525,
         "stylesPerBrand": 24
