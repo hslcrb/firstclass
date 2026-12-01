@@ -1,9 +1,99 @@
 import { Agent, tool } from '@strands-agents/sdk';
 import { OpenAIModel } from '@strands-agents/sdk/models/openai';
+import { APIConnectionError, APIConnectionTimeoutError, APIUserAbortError } from 'openai';
 import { z } from 'zod';
 import { documents, projects, type KnowledgeSession } from './knowledge';
 import { untrustedConversation } from './policy';
 import { ApiError, type AnswerDraft, type ChatPayload, type Env, type ScopeDecision } from './types';
+
+const providerQuotaCodes = new Set([
+    'insufficient_quota',
+    'credit_balance_exhausted',
+    'organization_spend_limit_exceeded',
+    'project_spend_limit_exceeded',
+    'organization_usage_limit_exceeded'
+]);
+
+/** Inspect only bounded, structured SDK metadata. Never expose provider messages or headers. */
+export function classifyAgentFailure(error: unknown): { failure: ApiError; providerStatus?: number } {
+    if (error instanceof ApiError) return { failure: error };
+    const chain: Record<string, unknown>[] = [];
+    const seen = new Set<unknown>();
+    let current = error;
+    while (current && typeof current === 'object' && chain.length < 6 && !seen.has(current)) {
+        seen.add(current);
+        chain.push(current as Record<string, unknown>);
+        current = (current as { cause?: unknown }).cause;
+    }
+    const provider = chain.find(
+        (item) => Number.isInteger(item.status) && Number(item.status) >= 400 && Number(item.status) <= 599
+    );
+    const providerStatus = provider?.status as number | undefined;
+    const metadata = chain.flatMap((item) => {
+        const detail =
+            item.error && typeof item.error === 'object' ? (item.error as Record<string, unknown>) : {};
+        return [item.code, item.type, detail.code, detail.type];
+    });
+    const names = chain.map((item) => item.name);
+    let status = 502;
+    let code = 'AI_RUNTIME_ERROR';
+    let message = 'AI 안내자를 실행하는 중 문제가 생겼어요. 잠시 후 다시 질문해 주세요.';
+
+    if (providerStatus === 401) {
+        status = 503;
+        code = 'AI_AUTH_FAILED';
+        message = 'AI 연결 인증을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.';
+    } else if (providerStatus === 403) {
+        status = 503;
+        code = 'AI_PERMISSION_DENIED';
+        message = 'AI 연결의 사용 권한을 확인해야 해요. 프로젝트 목록과 공개 자료는 볼 수 있어요.';
+    } else if (
+        // Responses may fail after HTTP 200; Strands retains only the structured code.
+        (providerStatus === 429 || providerStatus === undefined) &&
+        metadata.some((value) => typeof value === 'string' && providerQuotaCodes.has(value))
+    ) {
+        status = 503;
+        code = 'AI_PROVIDER_QUOTA';
+        message = 'AI 서비스의 사용 예산을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.';
+    } else if (providerStatus === 404 || metadata.includes('model_not_found')) {
+        status = 503;
+        code = 'AI_MODEL_UNAVAILABLE';
+        message = 'AI 모델 연결을 확인해야 해요. 프로젝트 목록과 공개 자료는 볼 수 있어요.';
+    } else if (providerStatus === 429 || names.includes('ModelThrottledError')) {
+        status = 503;
+        code = 'AI_PROVIDER_RATE_LIMIT';
+        message = 'AI 서비스에 요청이 몰리고 있어요. 잠시 기다린 뒤 다시 질문해 주세요.';
+    } else if (providerStatus === 400 || providerStatus === 422) {
+        code = 'AI_PROVIDER_REQUEST_REJECTED';
+        message = 'AI 응답 설정을 확인해야 해요. 지금은 프로젝트 목록과 공개 자료를 둘러봐 주세요.';
+    } else if (
+        providerStatus === 408 ||
+        providerStatus === 504 ||
+        chain.some(
+            (item) => item instanceof APIConnectionTimeoutError || item instanceof APIUserAbortError
+        ) ||
+        names.some((name) => name === 'TimeoutError' || name === 'AbortError' || name === 'CancelledError')
+    ) {
+        code = 'AI_TIMEOUT';
+        message = 'AI 응답 시간이 길어졌어요. 질문을 조금 짧게 다시 보내 주세요.';
+    } else if (
+        chain.some((item) => item instanceof APIConnectionError) ||
+        names.includes('ModelNetworkError')
+    ) {
+        code = 'AI_CONNECTION_FAILED';
+        message = 'AI 서비스에 연결하지 못했어요. 잠시 후 다시 질문해 주세요.';
+    } else if (names.includes('MaxTokensError') || names.includes('ContextWindowOverflowError')) {
+        code = 'AI_BUDGET_EXCEEDED';
+        message = '질문이나 답변의 분량을 넘었어요. 한 프로젝트에 관해 짧게 다시 질문해 주세요.';
+    } else if (providerStatus !== undefined && providerStatus >= 500) {
+        code = 'AI_UNAVAILABLE';
+        message = 'AI 서비스가 잠시 응답하지 않아요. 잠시 후 다시 질문해 주세요.';
+    }
+    return {
+        failure: new ApiError(status, code, message),
+        ...(providerStatus !== undefined ? { providerStatus } : {})
+    };
+}
 
 const scopeSchema = z
     .object({
@@ -83,6 +173,9 @@ function requireCompleted(stopReason: string): void {
 export async function classifyQuestion(payload: ChatPayload, env: Env): Promise<ScopeDecision> {
     const agent = new Agent({
         model: model(env, 200, 10_000),
+        // SDK-level retries are separate from OpenAI clientConfig.maxRetries.
+        // Preserve the first provider error and the one-reservation request budget.
+        retryStrategy: null,
         printer: false,
         systemPrompt: `You are the strict scope classifier for the First Class public project portal.
 Return ONLY JSON with this exact shape: {"inScope":true|false,"projectIds":["known-id"]}.
@@ -144,6 +237,7 @@ export async function answerQuestion(
     });
     const agent = new Agent({
         model: model(env, 1400, 20_000),
+        retryStrategy: null,
         tools: [listProjects, searchDocuments, readDocument],
         printer: false,
         systemPrompt: `당신은 First Class의 프로젝트 안내자입니다. 방문자가 이호세의 약 4개월 채용연계

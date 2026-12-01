@@ -95,10 +95,12 @@ Strands Agents TypeScript SDK와 OpenAI Responses API를 사용합니다.
 프로젝트와 무관한 질문은 제한하며 키 미설정 상태에서 AI 답변을 가장하지 않습니다.
 
 API 설정 주소는 [firstclass-assistant.dlghtp581.workers.dev](https://firstclass-assistant.dlghtp581.workers.dev)입니다.
-이 작업의 구현 검증 단계에서는 `OPENAI_API_KEY`가 미등록이었고 실제 유료 모델 응답은 확인하지 않았습니다.
+최초 구현 검증 후 소유자가 `OPENAI_API_KEY`를 등록했으며 운영 상태 API의 `configured:true`를 확인했습니다.
+실제 모델의 성공 답변·출처 검증은 아직 완료하지 않았습니다. 등록 여부만으로 AI 운영 검증을 완료 처리하지 않습니다.
 키는 Cloudflare의 해당 Worker **Settings → Variables and Secrets → Type: Secret**에 등록합니다.
 채팅·브라우저 설정·IndexedDB·Git에 키를 입력하지 않습니다.
 `/api/status`의 `configured:true`는 설정 존재를 뜻하며 실제 키 인증·모델 권한·잔여 크레딧의 검증 결과는 아닙니다.
+인증·권한·이용 예산·모델 설정 오류는 일반 연결 오류와 구분하며, 설정 확인이 필요한 경우 반복 재시도 버튼을 표시하지 않습니다.
 
 기본 네트워크별 한도는 **분당 3회·시간당 20회·일 50회**, 전체 사이트 한도는 **12회·100회·300회**입니다.
 하루는 한국 시각 자정에 초기화하며 한 질문에 분류·도구·답변을 위한 여러 모델 호출이 발생할 수 있습니다.

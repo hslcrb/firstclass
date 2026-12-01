@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHandler } from '../worker/index';
-import { parseAnswerDraft, parseScopeDecision, validateGroundedAnswer } from '../worker/agent';
+import {
+    classifyAgentFailure,
+    parseAnswerDraft,
+    parseScopeDecision,
+    validateGroundedAnswer
+} from '../worker/agent';
+import { APIConnectionError, APIConnectionTimeoutError, APIError, APIUserAbortError } from 'openai';
 import { KnowledgeSession, documentIsAllowed, documents, projects } from '../worker/knowledge';
 import {
     allowedOrigins,
@@ -99,6 +105,140 @@ function noPaidHandler(events: string[] = []) {
         now: () => fixedNow
     });
 }
+
+test('provider error classification unwraps SDK causes without returning sensitive provider fields', () => {
+    const cases = [
+        [401, 'invalid_api_key', 'AI_AUTH_FAILED', 503],
+        [403, 'permission_denied', 'AI_PERMISSION_DENIED', 503],
+        [404, 'model_not_found', 'AI_MODEL_UNAVAILABLE', 503],
+        [400, 'invalid_request_error', 'AI_PROVIDER_REQUEST_REJECTED', 502],
+        [422, 'invalid_request_error', 'AI_PROVIDER_REQUEST_REJECTED', 502],
+        [429, 'rate_limit_exceeded', 'AI_PROVIDER_RATE_LIMIT', 503],
+        [429, 'slow_down', 'AI_PROVIDER_RATE_LIMIT', 503],
+        [429, 'insufficient_quota', 'AI_PROVIDER_QUOTA', 503],
+        [429, 'credit_balance_exhausted', 'AI_PROVIDER_QUOTA', 503],
+        [429, 'organization_spend_limit_exceeded', 'AI_PROVIDER_QUOTA', 503],
+        [429, 'project_spend_limit_exceeded', 'AI_PROVIDER_QUOTA', 503],
+        [429, 'organization_usage_limit_exceeded', 'AI_PROVIDER_QUOTA', 503],
+        [503, 'server_is_overloaded', 'AI_UNAVAILABLE', 502]
+    ] as const;
+    for (const [providerStatus, providerCode, expectedCode, status] of cases) {
+        const cause = APIError.generate(
+            providerStatus,
+            {
+                error: { code: providerCode, message: 'DO_NOT_RETURN_key_prompt_or_account' }
+            },
+            undefined,
+            new Headers({ 'x-request-id': 'DO_NOT_RETURN_provider_identifier' })
+        );
+        const result = classifyAgentFailure(
+            new Error('DO_NOT_RETURN_wrapper', {
+                cause: new Error('DO_NOT_RETURN_second_wrapper', { cause })
+            })
+        );
+        assert.equal(result.failure.code, expectedCode);
+        assert.equal(result.failure.status, status);
+        assert.equal(result.providerStatus, providerStatus);
+        assert.doesNotMatch(JSON.stringify(result), /DO_NOT_RETURN/u);
+        assert.doesNotMatch(result.failure.message, /DO_NOT_RETURN/u);
+    }
+    const typedQuota = classifyAgentFailure({
+        status: 429,
+        error: { code: 'future_billing_code', type: 'insufficient_quota' }
+    });
+    assert.equal(typedQuota.failure.code, 'AI_PROVIDER_QUOTA');
+});
+
+test('timeouts, runtime failures, budgets and existing validation errors remain distinguishable', () => {
+    for (const cause of [
+        new APIConnectionTimeoutError(),
+        new APIUserAbortError(),
+        new DOMException('private text', 'TimeoutError')
+    ]) {
+        assert.equal(classifyAgentFailure(new Error('wrapper', { cause })).failure.code, 'AI_TIMEOUT');
+    }
+    assert.equal(
+        classifyAgentFailure(new APIConnectionError({ message: 'private address' })).failure.code,
+        'AI_CONNECTION_FAILED'
+    );
+    assert.equal(
+        classifyAgentFailure({ name: 'MaxTokensError', partialMessage: 'private text' }).failure.code,
+        'AI_BUDGET_EXCEEDED'
+    );
+    assert.equal(
+        classifyAgentFailure(new TypeError('private runtime details')).failure.code,
+        'AI_RUNTIME_ERROR'
+    );
+    const cycle: { cause?: unknown } = {};
+    cycle.cause = cycle;
+    assert.equal(classifyAgentFailure(cycle).failure.code, 'AI_RUNTIME_ERROR');
+    const invalid = new ApiError(502, 'INVALID_AI_RESPONSE', '응답 형식을 확인하지 못했어요.');
+    assert.equal(classifyAgentFailure(invalid).failure, invalid);
+});
+
+test('provider failures include safe request diagnostics after a single quota reservation', async () => {
+    const events: string[] = [];
+    const handler = createHandler({
+        classify: async () => {
+            events.push('classifier');
+            throw new Error('DO_NOT_RETURN_secret', {
+                cause: APIError.generate(
+                    429,
+                    {
+                        error: { code: 'insufficient_quota', message: 'DO_NOT_RETURN_secret' }
+                    },
+                    undefined,
+                    new Headers({ authorization: 'DO_NOT_RETURN_key' })
+                )
+            });
+        },
+        answer: async () => {
+            events.push('answer');
+            return goodDraft;
+        }
+    });
+    const response = await handler(question(), testEnvironment(events));
+    assert.equal(response.status, 503);
+    const text = await response.text();
+    const body = JSON.parse(text);
+    assert.equal(body.error.code, 'AI_PROVIDER_QUOTA');
+    assert.equal(body.error.stage, 'classification');
+    assert.equal(body.error.providerStatus, 429);
+    assert.equal(body.error.requestId, response.headers.get('x-request-id'));
+    assert.match(body.error.requestId, /^[0-9a-f-]{36}$/u);
+    assert.equal(body.quota.remaining.minute, 2);
+    assert.equal(body.quotaScope, undefined);
+    assert.equal(body.retryAfter, undefined);
+    assert.equal(response.headers.get('retry-after'), null);
+    assert.doesNotMatch(text, /DO_NOT_RETURN/u);
+    assert.deepEqual(events, ['quota-reserved', 'classifier']);
+});
+
+test('safe diagnostics identify answer execution separately from grounded-output validation', async () => {
+    const common = {
+        classify: async () => ({ inScope: true, projectIds: [] }),
+        publicFetcher: noNetwork,
+        now: () => fixedNow
+    };
+    const runtimeResponse = await createHandler({
+        ...common,
+        answer: async () => {
+            throw new TypeError('DO_NOT_RETURN_runtime');
+        }
+    })(question(), testEnvironment());
+    const runtime = await runtimeResponse.json();
+    assert.equal(runtime.error.code, 'AI_RUNTIME_ERROR');
+    assert.equal(runtime.error.stage, 'answer');
+    assert.equal(runtime.error.providerStatus, undefined);
+    assert.doesNotMatch(JSON.stringify(runtime), /DO_NOT_RETURN/u);
+    const validationResponse = await createHandler({
+        ...common,
+        answer: async () => ({ ...goodDraft, grounded: false })
+    })(question(), testEnvironment());
+    const validation = await validationResponse.json();
+    assert.equal(validation.error.code, 'INSUFFICIENT_EVIDENCE');
+    assert.equal(validation.error.stage, 'validation');
+});
 
 test('payload rejects forged roles, unknown fields, unknown projects and excessive history', () => {
     assert.equal(validatePayload({ message: '  모작 소개  ' }, projects).message, '모작 소개');
