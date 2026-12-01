@@ -89,7 +89,7 @@ Cloudflare API의 multipart 업로드에서 JS 모듈의 MIME 타입은 `applica
 | `QUOTA_SECRET`   | 신뢰된 클라이언트 IP를 HMAC으로 바꾸는 독립적인 최소 32자 비밀 |
 
 `QUOTA_SECRET`은 배포 담당자가 생성하며 이미 등록돼 있다면 일반 배포 때 바꾸지 않습니다.
-`OPENAI_API_KEY`는 이 작업의 구현 검증 단계에 등록돼 있지 않았으므로 소유자가 안전하게 등록해야 합니다.
+`OPENAI_API_KEY`는 최초 구현 검증 후 소유자가 Secret으로 등록했습니다. 등록 후 운영 상태 API의 `configured:true`와 기존 쿼터 바인딩 유지를 확인했습니다.
 키를 채팅에 보내거나 Git·정적 JS·공개 JSON·IndexedDB에 넣지 않습니다. API 토큰도 문서·명령 기록에 하드코딩하지 않습니다.
 `OPENAI_MODEL`은 일반 변수이며 기본값은 `gpt-4.1-mini`입니다. 등록한 키에서 실제 이용 가능한지 확인합니다.
 `configured:true`는 비밀과 바인딩의 존재 확인입니다. 공급자 인증·모델 권한·사용 가능 크레딧은 실제 요청으로 확인해야 합니다.
@@ -116,6 +116,32 @@ curl --fail-with-body --silent --show-error \
 4. 답변 후 서버 잔여량이 감소하는지 확인합니다. 운영 한도를 소진하는 부하 검사는 로컬에서 수행합니다.
 5. 두 탭에서 대화를 열고 한 탭에서 삭제한 뒤 다른 탭이 지운 내용을 다시 저장하지 않는지 확인합니다.
 6. 확인한 배포 버전·커밋·시각과 실제 검증 범위를 개발 기록에 남깁니다. 미확인 항목은 완료로 쓰지 않습니다.
+
+### 공급자 오류를 확인할 때
+
+포털 자체 질문 한도 초과는 `429 QUOTA_EXCEEDED`입니다. 공급자의 실패와 구분합니다.
+
+| API 오류 코드 | 운영자 확인 사항 |
+| --- | --- |
+| `AI_AUTH_FAILED` | 해당 Secret의 인증과 OpenAI 프로젝트 연결 |
+| `AI_PERMISSION_DENIED` | 키·프로젝트의 사용 권한과 접근 제한 |
+| `AI_PROVIDER_QUOTA` | OpenAI 크레딧, 프로젝트·조직 사용 예산과 한도 |
+| `AI_MODEL_UNAVAILABLE` | 설정한 모델의 존재와 이용 가능 여부 |
+| `AI_PROVIDER_REQUEST_REJECTED` | 모델과 요청 설정의 호환성 |
+| `AI_PROVIDER_RATE_LIMIT` | 공급자의 일시적 요청 제한; 포털 사용량 제한과 별개 |
+| `AI_CONNECTION_FAILED` / `AI_TIMEOUT` | 공급자 연결 또는 응답 시간 |
+| `AI_RUNTIME_ERROR` | SDK·런타임 실행 경로 |
+
+인증·권한·예산·모델·요청 설정 오류에는 반복 재시도를 안내하지 않습니다.
+공급자 429가 크레딧·예산 오류인지 일시적 제한인지는 구조화된 고정 코드로 구분합니다.
+HTTP 200 이후 스트림에서 발생한 예산 오류도 같은 방식으로 처리합니다.
+계정별 원인 확인은 [OpenAI 오류 안내](https://developers.openai.com/api/docs/guides/error-codes)를 따릅니다.
+사이트 요청 한도를 늘리거나 저장소를 지우는 조치로 공급자 설정 오류를 해결하려 하지 않습니다.
+
+오류 응답의 `requestId`, `stage`, 있는 경우 숫자 `providerStatus`를 확인할 수 있습니다.
+공급자 오류 원문·API 키·프롬프트·헤더·스택은 공개 응답이나 로그에 넣지 않습니다.
+OpenAI 클라이언트의 `maxRetries:0`과 Strands Agent의 `retryStrategy:null`을 함께 적용해
+SDK 내부의 별도 자동 재시도가 첫 실패를 가리거나 요청을 늘리지 않도록 합니다.
 
 ## 6. 사용량과 로컬 기록
 

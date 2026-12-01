@@ -68,6 +68,9 @@
 - [x] Record commits, tests, visual decisions, and exact remaining configuration.
 - [x] Publish detailed scoped PRs and integrate authorized changes; verify the production URL.
 
-## External credential still required
+## Live provider verification
 
-- [ ] The owner registers `OPENAI_API_KEY` as a Cloudflare Worker Secret; then verify one real answer, sources, model access and quota decrement. No key was supplied in this session. All implementation, deployment, local tests and unconfigured UI checks are complete.
+- [x] The owner registers `OPENAI_API_KEY` as a Cloudflare Worker Secret. The deployed status endpoint reports `configured:true`; secret values were not read or copied into the repository.
+- [x] Verify quota reservation and deterministic off-topic refusal on the production portal.
+- [x] Distinguish safe provider failure categories, disable hidden SDK retries, and verify the deployed failure classification without reading secrets.
+- [ ] Verify one successful real answer, its sources and related destination links after operator-side provider access is available. Configuration presence and simulated SDK responses do not complete this live verification.
