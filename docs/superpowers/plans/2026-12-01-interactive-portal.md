@@ -73,4 +73,5 @@
 - [x] The owner registers `OPENAI_API_KEY` as a Cloudflare Worker Secret. The deployed status endpoint reports `configured:true`; secret values were not read or copied into the repository.
 - [x] Verify quota reservation and deterministic off-topic refusal on the production portal.
 - [x] Distinguish safe provider failure categories, disable hidden SDK retries, and verify the deployed failure classification without reading secrets.
-- [ ] Verify one successful real answer, its sources and related destination links after operator-side provider access is available. Configuration presence and simulated SDK responses do not complete this live verification.
+- [x] Verify a successful real model answer on production, three reviewed sources, both exact same-tab destination links, quota decrement and persisted answer/source restoration after reload. Completed on 2026-12-01 after the owner confirmed provider access; the README evidence used explicitly dated saved excerpts.
+- [x] Verify semantic rejection of an unrelated dinner request that includes a project name and passes the deterministic keyword layer. The classifier rejected it before answer generation.
