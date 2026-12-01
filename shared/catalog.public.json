@@ -1,0 +1,785 @@
+{
+    "version": 1,
+    "updatedAt": "2026-12-01",
+    "sourceList": {
+        "url": "https://github.com/stars/hslcrb/lists/%EC%B1%84%EC%9A%A9%EC%97%B0%EA%B3%84-2026",
+        "verifiedAt": "2026-12-01",
+        "publicRepos": [
+            "hslcrb/firstclass",
+            "hslcrb/frontend-lecture_hslcrb",
+            "hslcrb/himedia-73days-academy-web",
+            "hslcrb/hifive-himedia-sangse",
+            "hslcrb/resejongnewpac-himedia"
+        ]
+    },
+    "projects": [
+        {
+            "id": "sejong-renewal",
+            "title": "세종문화회관 리뉴얼",
+            "category": "renewal",
+            "description": "공연을 찾는 순간부터 방문 준비까지. 문화공간의 정보와 관람 흐름을 다시 설계했습니다.",
+            "url": "https://renewsejongpac.rhee.life/",
+            "repo": "hslcrb/resejongnewpac-himedia",
+            "tags": [
+                "Next.js",
+                "TypeScript",
+                "UX·UI",
+                "Supabase"
+            ],
+            "featured": true
+        },
+        {
+            "id": "hetras-detail",
+            "title": "향을 고르는 상세페이지",
+            "category": "detail",
+            "description": "헤트라스 핸드크림의 향과 사용감을 전하는 디자인. 리서치와 프로젝트 북, 최종 상세를 한곳에서 봅니다.",
+            "url": "https://first.sangse.rhee.life/",
+            "repo": "hslcrb/hifive-himedia-sangse",
+            "tags": [
+                "Figma",
+                "상세페이지",
+                "HTML",
+                "CSS"
+            ],
+            "featured": true
+        },
+        {
+            "id": "sejong-digital-twin",
+            "title": "세종·종로 디지털 트윈",
+            "category": "digital-twin",
+            "description": "사진과 도면으로 만든 회관에서 종로의 거리까지. Blender 모델과 실제 공간 데이터를 연결한 3D 탐험입니다.",
+            "url": "https://live.renewsejongpac.rhee.life/",
+            "repo": "hslcrb/blending_of_resejongnewpac",
+            "tags": [
+                "Blender",
+                "3D",
+                "VWorld",
+                "Next.js"
+            ],
+            "featured": true
+        },
+        {
+            "id": "burgerking-replicas",
+            "title": "버거킹 UI 모작",
+            "category": "replicas",
+            "description": "로그인과 회원가입의 작은 상태까지. 기본 화면과 24가지 스타일 변주를 비교하는 UI 모작입니다.",
+            "url": "/burgerking/login.html",
+            "repo": "hslcrb/firstclass",
+            "tags": [
+                "모작",
+                "HTML",
+                "CSS",
+                "UI 상태"
+            ],
+            "featured": false
+        },
+        {
+            "id": "parisbagutte-replicas",
+            "title": "파리바게뜨 UI 모작",
+            "category": "replicas",
+            "description": "같은 화면이 다른 인상을 만드는 과정. 로그인·약관·설정 화면을 기본형과 24가지 스타일로 탐색합니다.",
+            "url": "/parisbagutte/login.html",
+            "repo": "hslcrb/firstclass",
+            "tags": [
+                "모작",
+                "HTML",
+                "CSS",
+                "스타일 변주"
+            ],
+            "featured": false
+        },
+        {
+            "id": "frontend-lab",
+            "title": "Frontend Lab",
+            "category": "learning",
+            "description": "강의와 문제풀이, 학습 기록을 연결한 교육 서비스. Blue Renaissance CMS의 제작 과정도 함께 공개합니다.",
+            "url": "https://frontend-lab.rhee.life/",
+            "repo": "hslcrb/frontend-lecture_hslcrb",
+            "tags": [
+                "React",
+                "Cloudflare",
+                "D1",
+                "교육"
+            ],
+            "featured": false
+        },
+        {
+            "id": "himedia-notes",
+            "title": "생각을 쌓은 수업 노트",
+            "category": "learning",
+            "description": "사이트는 왜 이렇게 만들어졌을까. 서비스·마케팅·브랜딩의 목적과 UX 분석을 기록한 AI 기반 웹 수업 자료입니다.",
+            "url": "https://github.com/hslcrb/himedia-73days-academy-web",
+            "repo": "hslcrb/himedia-73days-academy-web",
+            "tags": [
+                "수업 기록",
+                "UX 리서치",
+                "사이트 분석"
+            ],
+            "featured": false
+        },
+        {
+            "id": "firstclass",
+            "title": "First Class · 작업의 출발점",
+            "category": "portal",
+            "description": "약 4개월의 작업을 분야별로 찾아가는 포털. 실제 화면, 공개 저장소와 제작 기록을 이어 줍니다.",
+            "url": "https://github.com/hslcrb/firstclass",
+            "repo": "hslcrb/firstclass",
+            "tags": [
+                "프로젝트 포털",
+                "정적 웹",
+                "TypeScript"
+            ],
+            "featured": false
+        }
+    ],
+    "replicaGroups": [
+        {
+            "id": "burgerking",
+            "brand": "burgerking",
+            "title": "버거킹 · 기본 모작",
+            "style": "original",
+            "styleTitle": "기본 모작",
+            "category": "replicas",
+            "basePath": "/burgerking/",
+            "entryUrl": "/burgerking/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-art-deco",
+            "brand": "burgerking",
+            "title": "버거킹 · Art Deco",
+            "style": "art-deco",
+            "styleTitle": "Art Deco",
+            "category": "replicas",
+            "basePath": "/burgerking_art-deco/",
+            "entryUrl": "/burgerking_art-deco/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-bauhaus",
+            "brand": "burgerking",
+            "title": "버거킹 · Bauhaus",
+            "style": "bauhaus",
+            "styleTitle": "Bauhaus",
+            "category": "replicas",
+            "basePath": "/burgerking_bauhaus/",
+            "entryUrl": "/burgerking_bauhaus/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-bento-grid",
+            "brand": "burgerking",
+            "title": "버거킹 · Bento Grid",
+            "style": "bento-grid",
+            "styleTitle": "Bento Grid",
+            "category": "replicas",
+            "basePath": "/burgerking_bento-grid/",
+            "entryUrl": "/burgerking_bento-grid/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-claymorphism",
+            "brand": "burgerking",
+            "title": "버거킹 · Claymorphism",
+            "style": "claymorphism",
+            "styleTitle": "Claymorphism",
+            "category": "replicas",
+            "basePath": "/burgerking_claymorphism/",
+            "entryUrl": "/burgerking_claymorphism/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-collage",
+            "brand": "burgerking",
+            "title": "버거킹 · Collage",
+            "style": "collage",
+            "styleTitle": "Collage",
+            "category": "replicas",
+            "basePath": "/burgerking_collage/",
+            "entryUrl": "/burgerking_collage/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-cyberpunk",
+            "brand": "burgerking",
+            "title": "버거킹 · Cyberpunk",
+            "style": "cyberpunk",
+            "styleTitle": "Cyberpunk",
+            "category": "replicas",
+            "basePath": "/burgerking_cyberpunk/",
+            "entryUrl": "/burgerking_cyberpunk/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-editorial",
+            "brand": "burgerking",
+            "title": "버거킹 · Editorial",
+            "style": "editorial",
+            "styleTitle": "Editorial",
+            "category": "replicas",
+            "basePath": "/burgerking_editorial/",
+            "entryUrl": "/burgerking_editorial/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-frutiger-aero",
+            "brand": "burgerking",
+            "title": "버거킹 · Frutiger Aero",
+            "style": "frutiger-aero",
+            "styleTitle": "Frutiger Aero",
+            "category": "replicas",
+            "basePath": "/burgerking_frutiger-aero/",
+            "entryUrl": "/burgerking_frutiger-aero/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-glassmorphism",
+            "brand": "burgerking",
+            "title": "버거킹 · Glassmorphism",
+            "style": "glassmorphism",
+            "styleTitle": "Glassmorphism",
+            "category": "replicas",
+            "basePath": "/burgerking_glassmorphism/",
+            "entryUrl": "/burgerking_glassmorphism/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-grainy-gradient",
+            "brand": "burgerking",
+            "title": "버거킹 · Grainy Gradient",
+            "style": "grainy-gradient",
+            "styleTitle": "Grainy Gradient",
+            "category": "replicas",
+            "basePath": "/burgerking_grainy-gradient/",
+            "entryUrl": "/burgerking_grainy-gradient/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-isometric",
+            "brand": "burgerking",
+            "title": "버거킹 · Isometric",
+            "style": "isometric",
+            "styleTitle": "Isometric",
+            "category": "replicas",
+            "basePath": "/burgerking_isometric/",
+            "entryUrl": "/burgerking_isometric/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-jongno-70s",
+            "brand": "burgerking",
+            "title": "버거킹 · Jongno 1970s Music Salon",
+            "style": "jongno-70s",
+            "styleTitle": "Jongno 1970s Music Salon",
+            "category": "replicas",
+            "basePath": "/burgerking_jongno-70s/",
+            "entryUrl": "/burgerking_jongno-70s/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-kinetic-typography",
+            "brand": "burgerking",
+            "title": "버거킹 · Kinetic Typography",
+            "style": "kinetic-typography",
+            "styleTitle": "Kinetic Typography",
+            "category": "replicas",
+            "basePath": "/burgerking_kinetic-typography/",
+            "entryUrl": "/burgerking_kinetic-typography/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-liminal-space",
+            "brand": "burgerking",
+            "title": "버거킹 · Liminal Space",
+            "style": "liminal-space",
+            "styleTitle": "Liminal Space",
+            "category": "replicas",
+            "basePath": "/burgerking_liminal-space/",
+            "entryUrl": "/burgerking_liminal-space/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-maximalism",
+            "brand": "burgerking",
+            "title": "버거킹 · Maximalism",
+            "style": "maximalism",
+            "styleTitle": "Maximalism",
+            "category": "replicas",
+            "basePath": "/burgerking_maximalism/",
+            "entryUrl": "/burgerking_maximalism/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-memphis",
+            "brand": "burgerking",
+            "title": "버거킹 · Memphis",
+            "style": "memphis",
+            "styleTitle": "Memphis",
+            "category": "replicas",
+            "basePath": "/burgerking_memphis/",
+            "entryUrl": "/burgerking_memphis/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-minimalism",
+            "brand": "burgerking",
+            "title": "버거킹 · Minimalism",
+            "style": "minimalism",
+            "styleTitle": "Minimalism",
+            "category": "replicas",
+            "basePath": "/burgerking_minimalism/",
+            "entryUrl": "/burgerking_minimalism/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-neo-brutalism",
+            "brand": "burgerking",
+            "title": "버거킹 · Neo Brutalism",
+            "style": "neo-brutalism",
+            "styleTitle": "Neo Brutalism",
+            "category": "replicas",
+            "basePath": "/burgerking_neo-brutalism/",
+            "entryUrl": "/burgerking_neo-brutalism/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-pixel-art",
+            "brand": "burgerking",
+            "title": "버거킹 · Pixel Art",
+            "style": "pixel-art",
+            "styleTitle": "Pixel Art",
+            "category": "replicas",
+            "basePath": "/burgerking_pixel-art/",
+            "entryUrl": "/burgerking_pixel-art/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-pop-art",
+            "brand": "burgerking",
+            "title": "버거킹 · Pop Art",
+            "style": "pop-art",
+            "styleTitle": "Pop Art",
+            "category": "replicas",
+            "basePath": "/burgerking_pop-art/",
+            "entryUrl": "/burgerking_pop-art/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-risograph",
+            "brand": "burgerking",
+            "title": "버거킹 · Risograph",
+            "style": "risograph",
+            "styleTitle": "Risograph",
+            "category": "replicas",
+            "basePath": "/burgerking_risograph/",
+            "entryUrl": "/burgerking_risograph/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-sticker-diary",
+            "brand": "burgerking",
+            "title": "버거킹 · 2010s Sticker Diary",
+            "style": "sticker-diary",
+            "styleTitle": "2010s Sticker Diary",
+            "category": "replicas",
+            "basePath": "/burgerking_sticker-diary/",
+            "entryUrl": "/burgerking_sticker-diary/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-swiss-style",
+            "brand": "burgerking",
+            "title": "버거킹 · Swiss Style",
+            "style": "swiss-style",
+            "styleTitle": "Swiss Style",
+            "category": "replicas",
+            "basePath": "/burgerking_swiss-style/",
+            "entryUrl": "/burgerking_swiss-style/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "burgerking-y2k-chrome",
+            "brand": "burgerking",
+            "title": "버거킹 · Y2K Chrome",
+            "style": "y2k-chrome",
+            "styleTitle": "Y2K Chrome",
+            "category": "replicas",
+            "basePath": "/burgerking_y2k-chrome/",
+            "entryUrl": "/burgerking_y2k-chrome/login.html",
+            "pageCount": 11
+        },
+        {
+            "id": "parisbagutte",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · 기본 모작",
+            "style": "original",
+            "styleTitle": "기본 모작",
+            "category": "replicas",
+            "basePath": "/parisbagutte/",
+            "entryUrl": "/parisbagutte/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-art-deco",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Art Deco",
+            "style": "art-deco",
+            "styleTitle": "Art Deco",
+            "category": "replicas",
+            "basePath": "/parisbagutte_art-deco/",
+            "entryUrl": "/parisbagutte_art-deco/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-bauhaus",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Bauhaus",
+            "style": "bauhaus",
+            "styleTitle": "Bauhaus",
+            "category": "replicas",
+            "basePath": "/parisbagutte_bauhaus/",
+            "entryUrl": "/parisbagutte_bauhaus/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-bento-grid",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Bento Grid",
+            "style": "bento-grid",
+            "styleTitle": "Bento Grid",
+            "category": "replicas",
+            "basePath": "/parisbagutte_bento-grid/",
+            "entryUrl": "/parisbagutte_bento-grid/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-claymorphism",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Claymorphism",
+            "style": "claymorphism",
+            "styleTitle": "Claymorphism",
+            "category": "replicas",
+            "basePath": "/parisbagutte_claymorphism/",
+            "entryUrl": "/parisbagutte_claymorphism/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-collage",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Collage",
+            "style": "collage",
+            "styleTitle": "Collage",
+            "category": "replicas",
+            "basePath": "/parisbagutte_collage/",
+            "entryUrl": "/parisbagutte_collage/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-cyberpunk",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Cyberpunk",
+            "style": "cyberpunk",
+            "styleTitle": "Cyberpunk",
+            "category": "replicas",
+            "basePath": "/parisbagutte_cyberpunk/",
+            "entryUrl": "/parisbagutte_cyberpunk/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-editorial",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Editorial",
+            "style": "editorial",
+            "styleTitle": "Editorial",
+            "category": "replicas",
+            "basePath": "/parisbagutte_editorial/",
+            "entryUrl": "/parisbagutte_editorial/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-frutiger-aero",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Frutiger Aero",
+            "style": "frutiger-aero",
+            "styleTitle": "Frutiger Aero",
+            "category": "replicas",
+            "basePath": "/parisbagutte_frutiger-aero/",
+            "entryUrl": "/parisbagutte_frutiger-aero/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-glassmorphism",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Glassmorphism",
+            "style": "glassmorphism",
+            "styleTitle": "Glassmorphism",
+            "category": "replicas",
+            "basePath": "/parisbagutte_glassmorphism/",
+            "entryUrl": "/parisbagutte_glassmorphism/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-grainy-gradient",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Grainy Gradient",
+            "style": "grainy-gradient",
+            "styleTitle": "Grainy Gradient",
+            "category": "replicas",
+            "basePath": "/parisbagutte_grainy-gradient/",
+            "entryUrl": "/parisbagutte_grainy-gradient/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-isometric",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Isometric",
+            "style": "isometric",
+            "styleTitle": "Isometric",
+            "category": "replicas",
+            "basePath": "/parisbagutte_isometric/",
+            "entryUrl": "/parisbagutte_isometric/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-jongno-70s",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Jongno 1970s Music Salon",
+            "style": "jongno-70s",
+            "styleTitle": "Jongno 1970s Music Salon",
+            "category": "replicas",
+            "basePath": "/parisbagutte_jongno-70s/",
+            "entryUrl": "/parisbagutte_jongno-70s/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-kinetic-typography",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Kinetic Typography",
+            "style": "kinetic-typography",
+            "styleTitle": "Kinetic Typography",
+            "category": "replicas",
+            "basePath": "/parisbagutte_kinetic-typography/",
+            "entryUrl": "/parisbagutte_kinetic-typography/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-liminal-space",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Liminal Space",
+            "style": "liminal-space",
+            "styleTitle": "Liminal Space",
+            "category": "replicas",
+            "basePath": "/parisbagutte_liminal-space/",
+            "entryUrl": "/parisbagutte_liminal-space/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-maximalism",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Maximalism",
+            "style": "maximalism",
+            "styleTitle": "Maximalism",
+            "category": "replicas",
+            "basePath": "/parisbagutte_maximalism/",
+            "entryUrl": "/parisbagutte_maximalism/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-memphis",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Memphis",
+            "style": "memphis",
+            "styleTitle": "Memphis",
+            "category": "replicas",
+            "basePath": "/parisbagutte_memphis/",
+            "entryUrl": "/parisbagutte_memphis/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-minimalism",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Minimalism",
+            "style": "minimalism",
+            "styleTitle": "Minimalism",
+            "category": "replicas",
+            "basePath": "/parisbagutte_minimalism/",
+            "entryUrl": "/parisbagutte_minimalism/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-neo-brutalism",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Neo Brutalism",
+            "style": "neo-brutalism",
+            "styleTitle": "Neo Brutalism",
+            "category": "replicas",
+            "basePath": "/parisbagutte_neo-brutalism/",
+            "entryUrl": "/parisbagutte_neo-brutalism/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-pixel-art",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Pixel Art",
+            "style": "pixel-art",
+            "styleTitle": "Pixel Art",
+            "category": "replicas",
+            "basePath": "/parisbagutte_pixel-art/",
+            "entryUrl": "/parisbagutte_pixel-art/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-pop-art",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Pop Art",
+            "style": "pop-art",
+            "styleTitle": "Pop Art",
+            "category": "replicas",
+            "basePath": "/parisbagutte_pop-art/",
+            "entryUrl": "/parisbagutte_pop-art/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-risograph",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Risograph",
+            "style": "risograph",
+            "styleTitle": "Risograph",
+            "category": "replicas",
+            "basePath": "/parisbagutte_risograph/",
+            "entryUrl": "/parisbagutte_risograph/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-sticker-diary",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · 2010s Sticker Diary",
+            "style": "sticker-diary",
+            "styleTitle": "2010s Sticker Diary",
+            "category": "replicas",
+            "basePath": "/parisbagutte_sticker-diary/",
+            "entryUrl": "/parisbagutte_sticker-diary/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-swiss-style",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Swiss Style",
+            "style": "swiss-style",
+            "styleTitle": "Swiss Style",
+            "category": "replicas",
+            "basePath": "/parisbagutte_swiss-style/",
+            "entryUrl": "/parisbagutte_swiss-style/login.html",
+            "pageCount": 10
+        },
+        {
+            "id": "parisbagutte-y2k-chrome",
+            "brand": "parisbagutte",
+            "title": "파리바게뜨 · Y2K Chrome",
+            "style": "y2k-chrome",
+            "styleTitle": "Y2K Chrome",
+            "category": "replicas",
+            "basePath": "/parisbagutte_y2k-chrome/",
+            "entryUrl": "/parisbagutte_y2k-chrome/login.html",
+            "pageCount": 10
+        }
+    ],
+    "replicaStates": {
+        "burgerking": [
+            {
+                "file": "login.html",
+                "title": "로그인"
+            },
+            {
+                "file": "login2.html",
+                "title": "로그인 · 입력 포커스"
+            },
+            {
+                "file": "login3.html",
+                "title": "로그인 · 입력 완료"
+            },
+            {
+                "file": "login4.html",
+                "title": "로그인 · 오류"
+            },
+            {
+                "file": "repw.html",
+                "title": "비밀번호 재설정"
+            },
+            {
+                "file": "repw2.html",
+                "title": "비밀번호 재설정 완료"
+            },
+            {
+                "file": "register1.html",
+                "title": "회원가입 · 약관 미동의"
+            },
+            {
+                "file": "register2.html",
+                "title": "회원가입 · 필수 약관 동의"
+            },
+            {
+                "file": "register3.html",
+                "title": "회원가입 · 전체 약관 동의"
+            },
+            {
+                "file": "settings.html",
+                "title": "환경 설정"
+            },
+            {
+                "file": "flex.html",
+                "title": "Flex 연습"
+            }
+        ],
+        "parisbagutte": [
+            {
+                "file": "login.html",
+                "title": "로그인"
+            },
+            {
+                "file": "login2.html",
+                "title": "로그인 · 입력 포커스"
+            },
+            {
+                "file": "login3.html",
+                "title": "로그인 · 입력 완료"
+            },
+            {
+                "file": "login4.html",
+                "title": "로그인 · 오류"
+            },
+            {
+                "file": "repw.html",
+                "title": "비밀번호 재설정"
+            },
+            {
+                "file": "repw2.html",
+                "title": "비밀번호 재설정 완료"
+            },
+            {
+                "file": "register1.html",
+                "title": "회원가입 · 약관 미동의"
+            },
+            {
+                "file": "register2.html",
+                "title": "회원가입 · 필수 약관 동의"
+            },
+            {
+                "file": "register3.html",
+                "title": "회원가입 · 전체 약관 동의"
+            },
+            {
+                "file": "settings.html",
+                "title": "환경 설정"
+            }
+        ]
+    },
+    "counts": {
+        "publicStarredRepositories": 5,
+        "publicRepositories": 6,
+        "projects": 8,
+        "replicaGroups": 50,
+        "replicaScreens": 525,
+        "stylesPerBrand": 24
+    }
+}
