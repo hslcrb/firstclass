@@ -1,0 +1,39 @@
+{
+    "checkedAt": "2026-12-01T07:54:41.591Z",
+    "baseline": "251005c4c94cc798d4e83c0bf4fc8e80de13c847",
+    "fullCheck": {
+        "command": "npm run check",
+        "tests": 85,
+        "passed": 85,
+        "failed": 0,
+        "typecheck": true,
+        "staticBuild": true,
+        "workerBuild": true
+    },
+    "publicCards": [
+        "firstclass",
+        "hetras-detail",
+        "sejong-digital-twin",
+        "sejong-renewal"
+    ],
+    "excludedCards": [
+        "frontend-lab",
+        "burgerking-replicas",
+        "parisbagutte-replicas",
+        "himedia-notes"
+    ],
+    "sourceRecords": 8,
+    "replicaGroups": 50,
+    "preservedHtml": 525,
+    "deployedHtmlMatchesSource": true,
+    "replicaFilesChanged": [],
+    "originalDocumentsUnchanged": true,
+    "searchExclusion": true,
+    "newAndRestoredRelatedCardFiltering": true,
+    "featuredDestinations": [
+        "https://first.sangse.rhee.life/",
+        "https://renewsejongpac.rhee.life/",
+        "https://live.renewsejongpac.rhee.life/"
+    ],
+    "browserVerification": "Pending final deployed-browser verification; local Chromium executables unavailable."
+}
