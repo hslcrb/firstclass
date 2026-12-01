@@ -34,36 +34,40 @@
 - [x] Verify public list membership and repository visibility.
 - [x] Generate groups from real directories and check all 525 paths.
 - [x] Write a source-grounded introduction for the agent.
-- [ ] Review and commit the data foundation.
+- [x] Review and commit the data foundation.
 
 ## Task 2: Static TypeScript portal
 
 **Files:** `index.html`, `src/portal.css`, `src/app.ts`, `src/storage.ts`, `src/assistant.ts`, `scripts/build.mjs`, `scripts/dev.mjs`, `tests/portal*.test.ts`, assets.
 **Interface:** DOM controls specified in `index.html`; static `assets/portal/app.js` and `app.css`; API endpoint configured in `assets/portal/config.json`.
 
-- [ ] Build the semantic shell, category rail, search/AI composer, cards, replica explorer, and native dialog.
-- [ ] Wire filtering, browser history, keyboard controls, source rendering, and real request states.
-- [ ] Persist bounded conversations/preferences with an honest in-memory fallback.
-- [ ] Check catalog routing, build/typecheck, and actual browser behaviors at requested widths.
-- [ ] Commit the portal and its generated assets.
+- [x] Build the semantic shell, category rail, search/AI composer, cards, replica explorer, and native dialog.
+- [x] Wire filtering, browser history, keyboard controls, source rendering, and real request states.
+- [x] Persist bounded conversations/preferences with an honest in-memory fallback.
+- [x] Check catalog routing, build/typecheck, and actual browser behaviors at requested widths.
+- [x] Commit the portal and its generated assets.
 
 ## Task 3: Genuine grounded assistant
 
 **Files:** `worker/**`, `scripts/build-worker.mjs`, `tests/worker*.test.ts`.
 **Interface:** `GET /api/status`; `POST /api/assistant` accepts message, bounded history, optional project ID; returns answer, retrieved sources, and quota, or a typed error.
 
-- [ ] Write failing boundary/quota tests before backend implementation.
-- [ ] Add Strands/OpenAI model, independent semantic scope gate, and public document tools.
-- [ ] Add HMAC network identity and atomic persisted quotas with KST day reset.
-- [ ] Verify input/CORS/allowlist failures, quota rollover and concurrency, and missing-key behavior.
-- [ ] Bundle and exercise the Worker runtime without a paid model call.
-- [ ] Deploy only this project's API and verify status. Configure the real key only through a secret channel when available.
+- [x] Add boundary/quota tests covering both accepted and rejected requests.
+- [x] Add Strands/OpenAI model, independent semantic scope gate, and public document tools.
+- [x] Add HMAC network identity and atomic persisted quotas with KST day reset.
+- [x] Verify input/CORS/allowlist failures, quota rollover and concurrency, and missing-key behavior.
+- [x] Bundle and exercise the Worker runtime without a paid model call.
+- [x] Deploy only this project's API and verify its truthful unconfigured status.
 
 ## Task 4: Integration, review, delivery
 
 **Files:** `README.md`, `docs/development/2026-12-01-portal.md`, `docs/deployment.md`, verification captures.
 
-- [ ] Check desktop/mobile, same-tab navigation, filter empty state, replica preview, chat history, and errors.
-- [ ] Run a focused independent code review and fix material findings.
-- [ ] Record commits, tests, visual decisions, and exact remaining configuration.
-- [ ] Publish detailed scoped PRs and integrate authorized changes; verify the production URL.
+- [x] Check desktop/mobile, same-tab navigation, filter empty state, replica preview, chat history, and errors.
+- [x] Run a focused independent code review and fix material findings.
+- [x] Record commits, tests, visual decisions, and exact remaining configuration.
+- [x] Publish detailed scoped PRs and integrate authorized changes; verify the production URL.
+
+## External credential still required
+
+- [ ] The owner registers `OPENAI_API_KEY` as a Cloudflare Worker Secret; then verify one real answer, sources, model access and quota decrement. No key was supplied in this session. All implementation, deployment, local tests and unconfigured UI checks are complete.

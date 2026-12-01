@@ -9,19 +9,19 @@
 
 방문자는 관심 있는 작업을 빠르게 고르거나, AI 안내자에게 목적·구현·차이점을 물은 다음 해당 결과물로 이동한다. 이 포털을 개별 프로젝트의 공식 서비스나 운영기관의 공식 홈페이지로 설명하지 않는다. 공개 소스로 확인되지 않은 고객, 수상, 성과, 완성도 또는 운영 실적을 만들지 않는다.
 
-첫 화면의 분류와 카탈로그는 [shared/catalog.json](../shared/catalog.json)을 기준으로 한다. 목적지는 일반 링크이며 같은 탭에서 연다. 원래의 정적 HTML 실습 경로는 유지한다.
+첫 화면의 분류와 카탈로그는 [shared/catalog.json](https://github.com/hslcrb/firstclass/blob/main/shared/catalog.json)을 기준으로 한다. 목적지는 일반 링크이며 같은 탭에서 연다. 원래의 정적 HTML 실습 경로는 유지한다.
 
 ## 분류와 대표 목적지
 
-| 분류 | 작업 | 이동할 곳 | 공개 소스 |
-| --- | --- | --- | --- |
-| 모작 | 버거킹 로그인·회원가입·환경설정 UI와 스타일 변주 | [버거킹 모작](https://first.rhee.life/burgerking/login.html) | [firstclass](https://github.com/hslcrb/firstclass) |
-| 모작 | 파리바게뜨 로그인·회원가입·환경설정 UI와 스타일 변주 | [파리바게뜨 모작](https://first.rhee.life/parisbagutte/login.html) | [firstclass](https://github.com/hslcrb/firstclass) |
-| 상세페이지 | 헤트라스 망고씨드버터 퍼퓸 핸드크림 리디자인 | [상세페이지 프로젝트](https://first.sangse.rhee.life/) | [hifive-himedia-sangse](https://github.com/hslcrb/hifive-himedia-sangse) |
-| 웹 리뉴얼 | 세종문화회관 반응형 웹 리뉴얼 | [리뉴얼 사이트](https://renewsejongpac.rhee.life/) | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia) |
-| 디지털 트윈 | 세종문화회관과 종로의 3D 공간 | [디지털 트윈](https://live.renewsejongpac.rhee.life/) | [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) |
-| 학습 기록 | Frontend Lab × Blue Renaissance | [교육 서비스](https://frontend-lab.rhee.life/) | [frontend-lecture_hslcrb](https://github.com/hslcrb/frontend-lecture_hslcrb) |
-| 학습 기록 | AI 기반 웹 수업 노트·사이트 분석 | [공개 수업 자료](https://github.com/hslcrb/himedia-73days-academy-web) | [himedia-73days-academy-web](https://github.com/hslcrb/himedia-73days-academy-web) |
+| 분류        | 작업                                                 | 이동할 곳                                                              | 공개 소스                                                                          |
+| ----------- | ---------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 모작        | 버거킹 로그인·회원가입·환경설정 UI와 스타일 변주     | [버거킹 모작](https://first.rhee.life/burgerking/login.html)           | [firstclass](https://github.com/hslcrb/firstclass)                                 |
+| 모작        | 파리바게뜨 로그인·회원가입·환경설정 UI와 스타일 변주 | [파리바게뜨 모작](https://first.rhee.life/parisbagutte/login.html)     | [firstclass](https://github.com/hslcrb/firstclass)                                 |
+| 상세페이지  | 헤트라스 망고씨드버터 퍼퓸 핸드크림 리디자인         | [상세페이지 프로젝트](https://first.sangse.rhee.life/)                 | [hifive-himedia-sangse](https://github.com/hslcrb/hifive-himedia-sangse)           |
+| 웹 리뉴얼   | 세종문화회관 반응형 웹 리뉴얼                        | [리뉴얼 사이트](https://renewsejongpac.rhee.life/)                     | [resejongnewpac-himedia](https://github.com/hslcrb/resejongnewpac-himedia)         |
+| 디지털 트윈 | 세종문화회관과 종로의 3D 공간                        | [디지털 트윈](https://live.renewsejongpac.rhee.life/)                  | [blending_of_resejongnewpac](https://github.com/hslcrb/blending_of_resejongnewpac) |
+| 학습 기록   | Frontend Lab × Blue Renaissance                      | [교육 서비스](https://frontend-lab.rhee.life/)                         | [frontend-lecture_hslcrb](https://github.com/hslcrb/frontend-lecture_hslcrb)       |
+| 학습 기록   | AI 기반 웹 수업 노트·사이트 분석                     | [공개 수업 자료](https://github.com/hslcrb/himedia-73days-academy-web) | [himedia-73days-academy-web](https://github.com/hslcrb/himedia-73days-academy-web) |
 
 ## 모작을 읽는 방법
 
@@ -77,4 +77,3 @@ Frontend Lab은 공개 README 기준 React UI, Cloudflare Workers API와 D1을 �
 ## 자료 갱신
 
 카탈로그, 이 소개 문서, [공개 출처 목록](sources.md)을 함께 유지한다. 공개 여부가 바뀐 저장소는 새 조회 대상에서 제외한다. 문서 스냅샷으로 답하는 경우 스냅샷의 기준일을 설명하고 실시간 전체 저장소를 읽었다고 주장하지 않는다.
-
