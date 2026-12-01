@@ -5,7 +5,7 @@
     --white: #ffffff;
     --ink: #202720;
     --muted: #62685f;
-    --subtle: #7a7f75;
+    --subtle: #656d5c;
     --line: #e1e4da;
     --accent: #5b57cb;
     --accent-soft: #eae9fb;
@@ -269,7 +269,7 @@ img {
 .note-spark {
     display: inline-flex;
     margin-bottom: 6px;
-    color: #776fa7;
+    color: #6b6397;
 }
 
 .note-spark svg {
@@ -287,7 +287,7 @@ img {
 }
 
 .sidebar-note > span:last-child {
-    color: #757c6c;
+    color: #656c5e;
     font-size: 8px;
     letter-spacing: 1.2px;
 }
@@ -372,7 +372,7 @@ img {
 .collection-label {
     font-size: 9px;
     letter-spacing: 1.35px;
-    color: #73796d;
+    color: #676d61;
 }
 
 .icon-link,
@@ -427,7 +427,7 @@ img {
     align-items: center;
     gap: 8px;
     margin: 0 0 17px;
-    color: #727868;
+    color: #666c5e;
     font-size: 11px;
     font-weight: 550;
     letter-spacing: 0.1px;
@@ -449,7 +449,7 @@ h1 {
 }
 
 h1 > span {
-    color: #7a8174;
+    color: #666d61;
 }
 
 .hero-description {
@@ -507,7 +507,7 @@ h1 > span {
 .art-caption {
     position: absolute;
     bottom: -3px;
-    color: #8d9382;
+    color: #676c5f;
     font-size: 8px;
     font-weight: 500;
     letter-spacing: 2px;
@@ -559,7 +559,7 @@ h1 > span {
     border: 0;
     border-radius: 6px;
     background: transparent;
-    color: #71766c;
+    color: #696e64;
     font-size: 11px;
     font-weight: 500;
     transition:
@@ -589,7 +589,7 @@ h1 > span {
     height: 23px;
     border: 1px solid #e9ebe4;
     border-radius: 4px;
-    color: #8a907f;
+    color: #696d60;
     font-size: 12px;
 }
 
@@ -615,7 +615,7 @@ h1 > span {
 }
 
 .prompt-form input::placeholder {
-    color: #929789;
+    color: #676b61;
     opacity: 1;
 }
 
@@ -656,7 +656,7 @@ h1 > span {
 .command-bottomline {
     padding-top: 10px;
     border-top: 1px solid #eff0ea;
-    color: #7b8173;
+    color: #676d60;
     font-size: 10px;
     line-height: 1.6;
 }
@@ -683,7 +683,7 @@ h1 > span {
 
 .suggestion-label {
     margin-right: 3px;
-    color: #737b69;
+    color: #676f5e;
     font-size: 10px;
 }
 
@@ -707,7 +707,7 @@ h1 > span {
 .suggestion svg {
     width: 12px;
     height: 12px;
-    color: #7f7e9c;
+    color: #6b6a83;
 }
 
 .suggestion:hover {
@@ -731,7 +731,7 @@ h1 > span {
 
 .section-kicker {
     margin: 0 0 9px;
-    color: #848b7a;
+    color: #686d5f;
     font-size: 9px;
     font-weight: 500;
     letter-spacing: 1.6px;
@@ -758,7 +758,7 @@ h1 > span {
     padding: 0 5px;
     border: 1px solid #dee2d4;
     border-radius: 5px;
-    color: #7b836e;
+    color: #676f5c;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0;
@@ -766,7 +766,7 @@ h1 > span {
 
 .section-caption {
     margin: 8px 0 0;
-    color: #7a8270;
+    color: #666e5e;
     font-size: 12px;
     line-height: 1.6;
 }
@@ -863,7 +863,7 @@ h1 > span {
 .project-mini-icon {
     display: inline-flex;
     margin-bottom: 13px;
-    color: #8b947b;
+    color: #656d5a;
 }
 
 .project-mini-icon svg {
@@ -904,7 +904,7 @@ h1 > span {
 }
 
 .project-card[data-category='detail'] .project-category {
-    color: #8a6d3f;
+    color: #81653b;
     background: #f8f0df;
 }
 
@@ -934,7 +934,7 @@ h1 > span {
 
 .project-description {
     margin: 0 0 14px;
-    color: #777e6b;
+    color: #676e5d;
     font-size: 11px;
     line-height: 1.75;
     word-break: keep-all;
@@ -948,7 +948,7 @@ h1 > span {
     margin: auto 0 16px;
     padding: 0;
     list-style: none;
-    color: #808773;
+    color: #686e5d;
     font-size: 9px;
     line-height: 1.5;
 }
@@ -995,7 +995,7 @@ h1 > span {
 }
 
 .project-ask {
-    color: #847b9d;
+    color: #706784;
     font-size: 10px;
     font-weight: 450;
 }
@@ -1012,7 +1012,7 @@ h1 > span {
     display: flex;
     justify-content: space-between;
     padding: 18px 18px 0;
-    color: #7c856c;
+    color: #646d58;
 }
 
 .project-icon svg {
@@ -1026,7 +1026,7 @@ h1 > span {
     border: 1px dashed #d8decb;
     border-radius: 14px;
     text-align: center;
-    color: #747d65;
+    color: #646d58;
 }
 
 .empty-state > svg {
@@ -1070,7 +1070,7 @@ h1 > span {
 
 .replica-heading p:not(.section-kicker) {
     max-width: 480px;
-    color: #717962;
+    color: #656d59;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -1105,7 +1105,7 @@ h1 > span {
     border: 0;
     border-radius: 6px;
     background: none;
-    color: #717a62;
+    color: #656e59;
     font-size: 12px;
 }
 
@@ -1136,7 +1136,7 @@ h1 > span {
 
 .replica-count {
     margin: 20px 0 11px;
-    color: #7c846e;
+    color: #646c59;
     font-size: 10px;
 }
 
@@ -1156,7 +1156,7 @@ h1 > span {
     border: 1px solid #e1e5d8;
     border-radius: 6px;
     background: #fafbf7;
-    color: #68765a;
+    color: #616e54;
     font-size: 10px;
     transition:
         background-color 160ms,
@@ -1209,7 +1209,7 @@ h1 > span {
 
 .preview-note {
     padding: 0 16px 16px;
-    color: #777383;
+    color: #6b6777;
     text-align: center;
     font-size: 10px;
     line-height: 1.6;
@@ -1233,7 +1233,7 @@ h1 > span {
     height: 55px;
     border: 1px solid #d8deca;
     border-radius: 50%;
-    color: #7d8968;
+    color: #657055;
 }
 
 .closing-icon svg {
@@ -1252,7 +1252,7 @@ h1 > span {
 
 .closing-note p {
     margin: 0;
-    color: #7c876f;
+    color: #646e5a;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -1268,7 +1268,7 @@ h1 > span {
     justify-content: space-between;
     gap: 16px;
     padding: 0 0 26px;
-    color: #88917b;
+    color: #676e5d;
     font-size: 9px;
     line-height: 1.7;
 }
@@ -1346,7 +1346,7 @@ h1 > span {
 
 .assistant-identity p {
     margin: 6px 0 0;
-    color: #7b7c72;
+    color: #6b6c62;
     font-size: 11px;
     line-height: 1.45;
 }
@@ -1410,7 +1410,7 @@ h1 > span {
 .chat-message-label {
     display: block;
     margin-bottom: 6px;
-    color: #8d8b98;
+    color: #6b6974;
     font-size: 10px;
 }
 
@@ -1438,7 +1438,7 @@ h1 > span {
 
 .assistant-welcome {
     padding: 25px 12px;
-    color: #747768;
+    color: #686b5e;
     text-align: center;
     font-size: 14px;
     line-height: 1.85;
@@ -1480,7 +1480,7 @@ h1 > span {
 
 .assistant-quota {
     margin: 0 0 9px;
-    color: #8a8c80;
+    color: #696a61;
     font-size: 10px;
     line-height: 1.6;
 }
@@ -1518,7 +1518,7 @@ h1 > span {
 }
 
 .assistant-form textarea::placeholder {
-    color: #909383;
+    color: #696c60;
 }
 
 .assistant-send {
@@ -1530,14 +1530,14 @@ h1 > span {
 
 .assistant-privacy {
     margin: 9px 0 0;
-    color: #97998d;
+    color: #6b6d63;
     font-size: 9px;
     line-height: 1.6;
 }
 
 .assistant-guide {
     padding: 24px 12px 30px;
-    color: #7a7e6f;
+    color: #6a6e60;
     font-size: 14px;
     line-height: 1.85;
     text-align: center;
@@ -1612,7 +1612,7 @@ h1 > span {
 .message-label {
     display: block;
     margin: 0 0 6px;
-    color: #878591;
+    color: #6a6972;
     font-size: 10px;
     font-weight: 500;
 }
@@ -1635,7 +1635,7 @@ h1 > span {
     border: 1px solid #e3dff1;
     border-radius: 10px;
     background: #f1eff9;
-    color: #746c92;
+    color: #70688d;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -1643,7 +1643,7 @@ h1 > span {
 .assistant-error {
     border-color: #eadfc9;
     background: #faf5e9;
-    color: #846a47;
+    color: #806644;
 }
 
 .assistant-retry {
@@ -1853,7 +1853,7 @@ h1 > span {
         padding: 8px 12px;
         border: 1px solid #dfe3d5;
         border-radius: 7px;
-        color: #6c765d;
+        color: #646e57;
         background: transparent;
         font-size: 11px;
     }
@@ -1921,8 +1921,7 @@ h1 > span {
         max-width: 100%;
     }
     .hero-art .orbit {
-        width: 100px;
-        height: 100px;
+        display: none;
     }
     .hero-art .orbit-two {
         width: 125px;
@@ -1972,9 +1971,9 @@ h1 > span {
         display: none;
     }
     .suggestion {
-        padding: 7px 8px;
-        font-size: 9px;
-        min-height: 32px;
+        padding: 8px 10px;
+        font-size: 11px;
+        min-height: 36px;
     }
     .suggestion svg {
         width: 11px;
@@ -2000,8 +1999,9 @@ h1 > span {
         margin-bottom: 18px;
     }
     .mobile-categories button {
-        padding: 8px 10px;
-        font-size: 10px;
+        padding: 9px 11px;
+        font-size: 11px;
+        min-height: 38px;
     }
     .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2037,16 +2037,16 @@ h1 > span {
     }
     .is-compact .project-content {
         padding: 15px 12px;
-        min-height: 252px;
+        min-height: 280px;
     }
     .is-compact .project-title {
         font-size: 15px;
     }
     .is-compact .project-description {
-        font-size: 10px;
+        font-size: 12px;
     }
     .is-compact .project-tags {
-        font-size: 9px;
+        font-size: 10px;
     }
     .is-compact .project-actions {
         flex-wrap: wrap;
@@ -2151,7 +2151,7 @@ h1 > span {
         padding: 12px 13px;
     }
     .assistant-privacy {
-        font-size: 8px;
+        font-size: 10px;
     }
     .assistant-form textarea {
         font-size: 16px;
@@ -2176,8 +2176,8 @@ h1 > span {
         font-size: 11px;
     }
     .suggestion {
-        font-size: 8px;
-        padding-inline: 6px;
+        font-size: 10px;
+        padding-inline: 9px;
     }
     .suggestion svg {
         width: 10px;
@@ -2207,4 +2207,15 @@ h1 > span {
 
 body.has-dialog {
     overflow: hidden;
+}
+
+.text-button {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.message-projects .message-project {
+    border-color: #c7c1e9;
+    color: #534997;
+    font-weight: 600;
 }
