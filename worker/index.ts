@@ -1,4 +1,4 @@
-import { answerQuestion, classifyQuestion, validateGroundedAnswer } from './agent';
+import { answerQuestion, classifyAgentFailure, classifyQuestion, validateGroundedAnswer } from './agent';
 import { KnowledgeSession, projects, type PublicFetcher } from './knowledge';
 import {
     enforceDeterministicScope,
@@ -19,6 +19,8 @@ export interface HandlerDependencies {
     publicFetcher?: PublicFetcher;
     now?: () => number;
 }
+
+type RequestStage = 'request' | 'quota' | 'classification' | 'retrieval' | 'answer' | 'validation';
 
 function jsonResponse(
     body: unknown,
@@ -45,6 +47,7 @@ export function createHandler(dependencies: HandlerDependencies = {}) {
         const requestId = crypto.randomUUID();
         let origin: string | null = null;
         let quota: Quota | undefined;
+        let stage: RequestStage = 'request';
         try {
             origin = requireOrigin(request, env);
             const path = new URL(request.url).pathname;
@@ -92,6 +95,7 @@ export function createHandler(dependencies: HandlerDependencies = {}) {
                 );
             }
             const visitor = await visitorHash(request, env);
+            stage = 'quota';
             const reservation = await reserveRemoteQuota(env, visitor);
             quota = reservation.quota;
             if (!reservation.allowed) {
@@ -116,25 +120,28 @@ export function createHandler(dependencies: HandlerDependencies = {}) {
             }
 
             // No model call, including scope classification, happens before the persisted reservation.
+            stage = 'classification';
             const scope = await (dependencies.classify || classifyQuestion)(payload, env);
             if (!scope.inScope) throw new ApiError(403, 'OUT_OF_SCOPE', SCOPE_MESSAGE);
+            stage = 'retrieval';
             const knowledge = new KnowledgeSession(dependencies.publicFetcher, dependencies.now);
             await knowledge.preload([...(payload.projectId ? [payload.projectId] : []), ...scope.projectIds]);
+            stage = 'answer';
             const draft = await (dependencies.answer || answerQuestion)(payload, env, knowledge);
+            stage = 'validation';
             const answer = validateGroundedAnswer(draft, knowledge);
             return jsonResponse({ ...answer, quota }, 200, origin, requestId);
         } catch (error) {
-            const failure =
-                error instanceof ApiError
-                    ? error
-                    : new ApiError(
-                          502,
-                          'AI_UNAVAILABLE',
-                          'AI 응답을 받지 못했어요. 잠시 후 다시 질문해 주세요.'
-                      );
+            const { failure, providerStatus } = classifyAgentFailure(error);
             return jsonResponse(
                 {
-                    error: { code: failure.code, message: failure.message },
+                    error: {
+                        code: failure.code,
+                        message: failure.message,
+                        requestId,
+                        stage,
+                        ...(providerStatus !== undefined ? { providerStatus } : {})
+                    },
                     ...(quota ? { quota } : {})
                 },
                 failure.status,

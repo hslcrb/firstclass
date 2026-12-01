@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { answerQuestion, classifyQuestion, validateGroundedAnswer } from '../worker/agent';
+import {
+    answerQuestion,
+    classifyAgentFailure,
+    classifyQuestion,
+    validateGroundedAnswer
+} from '../worker/agent';
 import { KnowledgeSession } from '../worker/knowledge';
 
 /** Simulates provider transport only: the real Strands/OpenAI SDK and tool loop run unchanged. */
@@ -48,6 +53,75 @@ function responseStream(text: string | null, call?: { name: string; arguments: s
         headers: { 'content-type': 'text/event-stream', 'x-request-id': 'mock-provider-request' }
     });
 }
+
+test('real Strands provider errors retain status through wrappers without hidden retries', async (context) => {
+    for (const [status, code, expected] of [
+        [401, 'invalid_api_key', 'AI_AUTH_FAILED'],
+        [403, 'permission_denied', 'AI_PERMISSION_DENIED'],
+        [400, 'invalid_request_error', 'AI_PROVIDER_REQUEST_REJECTED'],
+        [429, 'insufficient_quota', 'AI_PROVIDER_QUOTA'],
+        [429, 'rate_limit_exceeded', 'AI_PROVIDER_RATE_LIMIT']
+    ] as const) {
+        let calls = 0;
+        const mocked = context.mock.method(globalThis, 'fetch', async () => {
+            calls += 1;
+            assert.equal(calls, 1, 'Neither OpenAI nor Strands may automatically retry this request');
+            return Response.json({ error: { code, message: 'DO_NOT_RETURN_key_or_prompt' } }, { status });
+        });
+        await assert.rejects(
+            () =>
+                classifyQuestion(
+                    { message: '세종 리뉴얼을 소개해 주세요.' },
+                    { OPENAI_API_KEY: 'test-openai-key' }
+                ),
+            (error: unknown) => {
+                const result = classifyAgentFailure(error);
+                assert.equal(result.failure.code, expected);
+                assert.equal(result.providerStatus, status);
+                assert.doesNotMatch(result.failure.message, /DO_NOT_RETURN/u);
+                return true;
+            }
+        );
+        assert.equal(calls, 1);
+        mocked.mock.restore();
+    }
+});
+
+test('HTTP 200 streamed billing failure stays non-retryable through the actual Strands adapter', async (context) => {
+    let calls = 0;
+    context.mock.method(globalThis, 'fetch', async () => {
+        calls += 1;
+        assert.equal(calls, 1);
+        const event = {
+            type: 'response.failed',
+            response: {
+                id: 'resp_failed_test',
+                status: 'failed',
+                error: { code: 'insufficient_quota', message: 'DO_NOT_RETURN_secret_or_account' }
+            }
+        };
+        return new Response(`data: ${JSON.stringify(event)}\n\n`, {
+            status: 200,
+            headers: { 'content-type': 'text/event-stream' }
+        });
+    });
+    await assert.rejects(
+        () =>
+            classifyQuestion(
+                { message: '세종 리뉴얼을 소개해 주세요.' },
+                { OPENAI_API_KEY: 'test-openai-key' }
+            ),
+        (error: unknown) => {
+            const result = classifyAgentFailure(error);
+            assert.equal(result.failure.code, 'AI_PROVIDER_QUOTA');
+            assert.equal(result.failure.status, 503);
+            assert.equal(result.providerStatus, undefined);
+            assert.doesNotMatch(result.failure.message, /DO_NOT_RETURN/u);
+            return true;
+        }
+    );
+    assert.equal(calls, 1);
+});
 
 test('real Strands classifier uses OpenAI Responses with stateless storage and bounded output', async (context) => {
     const requests: Record<string, unknown>[] = [];
