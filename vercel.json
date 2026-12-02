@@ -7,11 +7,28 @@
     "headers": [
         {
             "source": "/assets/portal/(.*)",
-            "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=0, must-revalidate"
+                }
+            ]
         },
         {
             "source": "/shared/catalog.public.json",
-            "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=0, must-revalidate"
+                }
+            ]
+        }
+    ],
+    "redirects": [
+        {
+            "source": "/:path*",
+            "destination": "https://iristheme.rhee.life/third-portfolio/ko/",
+            "permanent": true
         }
     ]
 }
